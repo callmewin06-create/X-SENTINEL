@@ -1,11 +1,14 @@
-# Preserve exact bytes of models and calibrated bundles on every platform.
-models/*.txt -text
-outputs/** -text
+# Normalize line endings to LF across all platforms
+* text=auto eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.Dockerfile text eol=lf
 
-# Pinned upstream sources are recorded with SHA256 checksums.
-docs/upstream/* -text
-src/xsentinel/*_upstream.py -text
-src/xsentinel/pefile_warnings.txt -text
-
-# Shell heredocs are executed by Linux during image builds.
-Dockerfile text eol=lf
+# Preserve the byte-based provenance of the imported, verified research snapshot.
+# Shell launchers remain portable on Linux; models/reference files are not recoded.
+research/** -text
+research/**/*.sh text eol=lf

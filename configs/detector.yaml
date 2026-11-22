@@ -1,0 +1,53 @@
+status: PARTIAL_BASELINE
+version: 1.0.0
+m1:
+  enabled: true
+  formula: tadr
+  eps: 1.0e-12
+m2:
+  enabled: true
+  formula: tabular_strip
+  n_mix: 16
+  alpha: 0.2
+  sampling_seed: 42
+  invert_entropy: true
+m3:
+  enabled: true
+  aggregation: absolute_shap_sum_by_view
+  metric: max_concentration
+  eps: 1.0e-12
+m4:
+  enabled: true
+  strategy: symmetric_disagreement
+  ablation_strategies:
+    - view_std
+    - behavioral_metadata_gap
+    - full_vs_behavioral_gap
+    - max_pairwise_difference
+m5:
+  enabled: true
+  rules_file: configs/m5_rules.json
+  rules_sha256: 2e8c599aa9fded31c8d27eb0d96f45743a087572f696bc8e3bdb0f69d5ca184d
+  metric: plausibility
+fusion:
+  strategy: weighted_sum
+  version: 1.0.0
+  weights:
+    m1: 0.20
+    m2: 0.20
+    m3: 0.20
+    m4: 0.20
+    m5: 0.20
+calibration:
+  mode: d0
+  d0_threshold: 0.50
+  d1_threshold: null
+  d1_artifact_path: artifacts/calibration/d1_calibration.json
+  fpr_target: 0.01
+  quarantine_threshold: 0.85
+research_gate:
+  asr_min: 0.50
+production_targets:
+  asr: 0.80
+  latency_p95_ms: 10.0
+  circuit_breaker_ms: 8.0

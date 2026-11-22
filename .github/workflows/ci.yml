@@ -1,12 +1,85 @@
-name: core-tests
-on: [push, pull_request]
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "CiStrongPassword2025!"
+          MSSQL_PID: "Developer"
+        ports:
+          - 1433:1433
+    env:
+      XS_DATABASE_URL: mssql+pyodbc://sa:CiStrongPassword2025!@localhost:1433/xsentinel?driver=ODBC+Driver+17+for+SQL+Server&TrustServerCertificate=yes
+      XS_DATABASE_REQUIRED: "true"
+      XS_EXPECTED_DB_REVISION: 0002_v3_jev_ai_audit
+      XS_DEMO_MODE: "true"
+      XS_JEV_AI_ENABLED: "false"
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - run: pip install . pytest==8.3.5
-      - run: pytest -q
+          python-version: '3.11'
+
+      - name: Install system ODBC dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unixodbc-dev curl gnupg
+          curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+          curl -fsSL https://packages.microsoft.com/config/ubuntu/22.04/prod.list | sudo tee /etc/apt/sources.list.d/mssql-release.list
+          sudo apt-get update
+          sudo ACCEPT_EULA=Y apt-get install -y msodbcsql17
+
+      - name: Install dependencies
+        run: pip install -e '.[dev]'
+
+      - name: Gate 1 — Secret Sanitization Scan
+        run: python scripts/scan_secrets.py --path .
+
+      - name: Gate 2 — Baseline & Package Integrity
+        run: |
+          python scripts/baseline_audit.py
+          python scripts/validate_v3_package.py
+          python scripts/verify_no_vector_db.py
+
+      - name: Gate 3 — Wait for Database Service
+        run: python scripts/ensure_database.py
+
+      - name: Gate 4 — Database Migration Gate
+        run: |
+          python scripts/migration_gate.py --upgrade
+          python scripts/check_schema_revision.py
+          alembic -c database/alembic.ini check
+
+      - name: Gate 5 — Code Quality & Static Analysis
+        run: |
+          ruff check backend frontend tests scripts database infrastructure
+          mypy backend/src tests/integration tests/security tests/fixtures scripts
+
+      - name: Gate 6 — Docker Compose Specification Validation
+        run: docker compose config
+
+      - name: Gate 7 — Docker Container Build Test
+        run: |
+          docker build -f infrastructure/docker/backend.Dockerfile -t x-sentinel-backend:ci .
+          docker build -f infrastructure/docker/frontend.Dockerfile -t x-sentinel-frontend:ci .
+
+      - name: Gate 8 — Release Tuple & Manifest Verification
+        run: python scripts/verify_release_tuple.py --image-tag x-sentinel-backend:ci
+
+      - name: Gate 9 — Master Release Checklist Validation
+        run: python scripts/release_gate.py --skip-tests
+
+      - name: Gate 10 — Automated Test Suite
+        run: pytest -q

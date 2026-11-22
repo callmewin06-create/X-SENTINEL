@@ -1,105 +1,182 @@
-# X-SENTINEL
+# X-SENTINEL V3 — Detection Core + Jev AI Collaborative Analysis
 
-X-SENTINEL studies per-input backdoor suspicion in static PE malware classifiers on **EMBER2018/V2** and **EMBER2024/V3**. It combines LightGBM predictions and TreeSHAP feature-view signals, with a Vietnamese Streamlit dashboard, a FastAPI service and PostgreSQL analysis history. Malware classification and backdoor suspicion are separate outputs; an absence of suspicion does not certify that a file or model is safe.
+## Integrated local system — 22 November 2026
 
-## Current status — 28 October 2026
+The current `main` working tree combines V3 with the verified M3 research runtime.
+After setting separate `POSTGRES_PASSWORD` and `MSSQL_SA_PASSWORD` values in `.env`,
+run these commands from this root. Build the research base first because the
+portal image extends it:
 
-The original primary benchmark contains **54 frozen configurations** (27 per dataset), with **108 calibrated Reduced/Full bundles**. Primary models, triggers and calibration thresholds are preserved. M5 is not assessed in this primary benchmark.
-
-The 27 October revision adds signed-SHAP Isolation Forest comparisons, retrospective low-FPR metrics, paired Cross diagnostics, bounded **multiview** adaptation, five clean-fit budgets and a two-configuration training-filtering experiment. Two additional EMBER2024 seeds, **59 and 71**, give five attempts in the spread-2% condition; four are confirmed and the unsuccessful attempt is retained. These additions expose limitations rather than establish resistance to distributed or adaptive backdoors. Final evaluation pools had already been observed before the supplemental analyses.
-
-Start with the [current status and evidence boundaries](docs/STATUS_2026_10_28.md). The [27 October research handoff](docs/REVIEW_REPAIR_2026_10_27.md) records that revision; its then-pending Word/binary integration was completed as described in the current status. The [13 October revision](docs/REVISION_2026_10_13.md) and older implementation records are historical snapshots.
-
-The [28 October web-demo synchronization](docs/WEB_DEMO_SYNC_2026_10_28.md) updates the Research page, VMC/BGS/BPG explanations and PDF wording without changing model decisions. Its dated research snapshot is packaged with the app. The handoff also records an outstanding schema-description correction in the manuscript and the local/Docker verification boundary.
-
-## Run the dashboard
-
-Run commands from the repository root. Scoring an existing calibrated bundle does not require the original datasets or retraining. This checkout already tracks frozen primary artifacts under `outputs/primary/`; preserve the matching model files, reference arrays, schema metadata and thresholds together. `.gitignore` does not remove files that are already tracked.
-
-### Docker with API and history
-
-Docker Desktop must be running. Create `.env` only if it does not already exist:
-
-```powershell
-if (-not (Test-Path -LiteralPath '.env')) {
-    Copy-Item -LiteralPath '.env.example' -Destination '.env'
-}
+```sh
+docker compose -f compose.yaml build backend
+docker compose -f compose.yaml build platform-migrate dashboard
+docker compose -f compose.yaml up -d
 ```
 
-Set your own `POSTGRES_PASSWORD` in `.env` using `.env.example` as the guide, then start the stack:
+The unified dashboard is at http://127.0.0.1:8501: use its navigation menu to
+switch between M3 analysis/history/research and **Platform V3** operator workflows.
+The API gateway exposes V3 at `/v1/*` and the existing research contract at
+`/research/v1/*`. `docker-compose.yml` remains the original V3-only configuration;
+always specify `-f compose.yaml` for the integrated system.
 
-```powershell
-docker compose up -d --build
-docker compose ps -a
-```
+The research package lives in `research/` and keeps NumPy 1.26, its own migrations
+and the original PostgreSQL history volume. V3 keeps NumPy 2 and its SQL Server
+schema. Do not apply one migration tree to the other database. Model thresholds,
+108 primary bundles and 48 fresh-data profiles are not converted into V3 demo
+predictions. **V3 DEMO results and optional Jev AI advice are not M3 study evidence.**
+Weights/corpora under `research/outputs/` are local artifacts, not tracked in Git;
+keep the previously supplied ZIP as the pre-integration research snapshot.
+Do not run `down -v` against either database when history should be preserved.
 
-Open <http://127.0.0.1:8501>. Compose starts PostgreSQL, a schema migration, the backend and the dashboard. Application ports bind to localhost, and primary artifacts are mounted read-only. Retain the `primary_history` volume when updating; `docker compose down -v` deletes that stored history. To stop while retaining it:
+> **Status:** IMPLEMENTATION-READY V3 baseline + runnable V2 detector skeleton preserved.  
+> **Architecture rule:** X-SENTINEL Detection Core is authoritative; Jev AI is advisory and must never silently override detector scores, thresholds, labels, quarantine decisions, or scientific evidence.
 
-```powershell
-docker compose down
-```
+V3 reorganizes the project into two implementation tracks while preserving the scientific core and the V2 Microsoft SQL Server / Alembic foundation:
 
-For build diagnostics, use `docker compose --progress plain build dashboard`, followed by `docker compose up -d --no-build`. The Dockerfile installs dependencies before application source so unchanged dependencies can reuse the builder cache. First builds or changed dependencies may still require downloads; Linux transitive dependencies are not fully locked.
+1. **Backend / Database / Detection / Jev AI** — canonical data, inference, M1–M5, fusion, persistence, APIs, Jev AI orchestration, security, evaluation and deployment.
+2. **Frontend** — operator workflows, analysis/result visualization, Jev AI explanations, alert/history screens, status/admin views and E2E acceptance.
 
-See the [database/API guide](docs/database/INTEGRATION_2026_10_07.md), [recorded dashboard/Docker checks](docs/DASHBOARD_DOCKER_CHECK_2026_10_07.md), and [Docker cache/header handoff](docs/DOCKER_CACHE_HEADER_2026_10_21.md). These are dated verification records, not a claim that the stack is running or healthy now. User/role tables exist, but authentication is not implemented.
+The previous 24 plans are retained under `docs/plans/legacy_v2/` for traceability. V3 plans live under:
 
-### Local Python dashboard
+- `docs/plans/backend_database_ai/`
+- `docs/plans/frontend/`
 
-Use **Python 3.11–3.12**. On a new machine:
-
-```powershell
-python -m venv .venv
-.venv/Scripts/python.exe -m pip install '.[service,binary-v3]' pytest==8.3.5
-.venv/Scripts/python.exe -m streamlit run dashboard/app.py
-```
-
-The `binary-v3` extra supplies the additional PE V3 extraction dependencies; `service` supplies the API/database dependencies. The standalone local dashboard remains available without database history. Optional plotting dependencies are installed with `.venv/Scripts/python.exe -m pip install '.[plots]'`. Direct dependencies are pinned in [pyproject.toml](pyproject.toml); `requirements-lock.txt` records a validated Windows environment.
-
-The dashboard has Analysis, History and Research views. It accepts PE files (`.exe`, `.dll`, `.sys`) up to **50 MiB**, a compatible single feature vector, or a matching raw EMBER JSON object. Expected vector lengths are **2,381 for V2** and **2,568 for V3**. V2/V3 extraction has fixture checks, but parity with the original dataset binaries is not established. Uploaded PE files are parsed, not executed. Extraction runs in a disposable worker; process separation is not a complete security sandbox.
-
-The dashboard prepares vectors for the backend. The current API analysis route is `POST /v1/analyze/vector`; it is not a direct binary-upload endpoint. Explanations and Vietnamese PDF exports reuse the scoring result. See the [UI revision handoff](docs/UI_REVISION_2026_10_16.md) for the dated UI/history checks.
-
-## Method and limitations
-
-| Setting | Score used by the primary method | Resources / access |
-|---|---|---|
-| Reduced | Mean reference rank of VMC and BGS | Suspicious main model, 500 benign reference records and 2,000 benign calibration records |
-| Full | Mean reference rank of VMC and BPG, using the clean Behavioral probability gap | Clean auxiliary models; the original primary fit used 200,000 labelled benign/malware records, separately from reference/calibration |
-
-The **Full formula uses the Behavioral auxiliary prediction**. The current portable Full bundle additionally retains Structural and Metadata view models, and its loader requires all three view-model files. Selected Full inference evaluates only the Behavioral auxiliary model. Loading an existing bundle does not require access to its original clean fit data.
-
-Calibration uses strict `score > threshold` and bounds the observed calibration false-positive rate, not every future FPR. Retrospective final-set FPR-cap/pAUC comparisons are ranking analyses; they do not replace deployment calibration. Full does not have a universal advantage over a clean full-feature Shadow classifier, and resource access must be stated when comparing them.
-
-All benchmark poisoning and adaptive attacks operate in **feature space**. Cross-view triggers and multiview adaptation defeat the concentration assumption in important cases. Phúc's [benign PE audit package](phuc_pe_trigger_2026_10_27.zip) adds exported feature/log evidence, with Windows functionality failures retained; it does not demonstrate complete functioning benchmark triggers in malware or detector recall against such binaries. The corrected counts and missing source/executable evidence are documented in the [current status](docs/STATUS_2026_10_28.md).
-
-## Research and reproduction
-
-The [primary run guide](docs/PRIMARY_RUN_GUIDE_2026_10_07.md), [approved protocol](configs/primary_protocol.json) and [execution configuration](configs/primary_execution.json) describe the dual-dataset workflow. Inspect command help before starting a fresh run:
-
-```powershell
-.venv/Scripts/python.exe scripts/xsentinel.py prepare-v3 --help
-.venv/Scripts/python.exe scripts/xsentinel.py split-primary --help
-.venv/Scripts/python.exe scripts/xsentinel.py develop-primary --help
-.venv/Scripts/python.exe scripts/xsentinel.py lock-selector --help
-.venv/Scripts/python.exe scripts/xsentinel.py confirm-primary --help
-.venv/Scripts/python.exe scripts/xsentinel.py run-primary --help
-.venv/Scripts/python.exe scripts/xsentinel.py report-primary --help
-```
-
-Use new output directories for new experiments. Resume is valid only when configuration, source, data/split checksums and checkpoints match. Do not tune methods on the final test or overwrite the frozen primary artifacts. Raw research datasets and supplemental experiment outputs must be supplied separately when reproducing them.
-
-The older `prepare`, `split`, `run`, `report` and `develop-attack` commands belong to the **archived EMBER2018 workflow**; they do not launch the primary dual-dataset matrix. D0 is also an archived V2/2,381-feature, fixed top-q batch-budget interface, without calibrated FPR. See the [method specification](docs/METHOD_SPEC.md), [walkthrough](docs/HUONG_DAN_TUNG_BUOC.md), [attack audit](docs/ATTACK_AUDIT.md) and [historical development results](docs/results/ATTACK_DEVELOPMENT_SUMMARY.md) for that context. The root `README_HUONG_DAN_SU_DUNG.md` describes the earlier baseline handover, not the current primary method.
-
-## Manuscript and sharing
-
-The latest merged English manuscript prepared in this workspace is a **14-page, one-column** file with appendices and references:
+## V3 target flow
 
 ```text
-output/ieee_merged_2026_10_28/X_SENTINEL_Merged_ReferenceStyle_Fixed.docx
+Dataset / EMBER vector (2,381 features)
+        |
+        v
+Schema validation -> 3 semantic views -> LightGBM -> SHAP -> M1..M5
+        |                                                |
+        +-------------------> Fusion / Calibration <-----+
+                                   |
+                                   v
+                      Pass / Alert / Quarantine
+                                   |
+                    +--------------+---------------+
+                    |                              |
+                    v                              v
+             SQL Server / Audit               Jev AI Adapter
+             canonical evidence               (LM Studio local)
+                    |                              |
+                    +--------------+---------------+
+                                   v
+                           FastAPI contracts
+                                   |
+                                   v
+                              Frontend UI
 ```
 
-That DOCX is a **local generated file ignored by Git**; share it separately when submitting. It preserves the corrected results, includes the binary audit and disables automatic field updating on open. Its layout follows the supplied Word reference; this is not a blanket certification of camera-ready compliance for an unspecified IEEE venue.
+## Jev AI role
 
-The current checkout tracks primary bundle artifacts and Phúc's audit ZIP. Ignore rules cover new files under `output/`, `outputs/`, `data/` and `models/`, along with `.venv/`, `.env` and matching binary/document file patterns; already tracked files remain tracked. See [.gitignore](.gitignore) for the exact rules. Do not assume a local generated report is available through a repository link. Retain upstream copyright/license notices in [docs/upstream](docs/upstream).
+Jev AI is a **local analysis collaborator**, not a malware classifier and not a scientific oracle. It may:
 
-[Model sharing instructions](docs/HUONG_DAN_CHIA_SE_DRIVE.md) describe the older baseline ZIP. `scripts/download_models.py` supports declared public HTTPS manifests with size/SHA256 verification; private Drive authentication and actual sharing URLs must be configured separately. All files of a calibrated bundle must stay matched. See the [document index](docs/INDEX.md) for dated supporting records.
+- explain M1–M5, SHAP and cross-view evidence in operator-friendly language;
+- summarize why a sample was flagged;
+- compare two analyses or two model/config versions;
+- generate analyst triage notes and report drafts from canonical evidence;
+- identify contradictions/missing evidence and ask for human review;
+- help navigate system documentation and approved runbooks.
+
+Jev AI may **not**:
+
+- change detector thresholds/weights/model files;
+- mark an alert safe/malicious as an authoritative decision;
+- access blind-evaluation ground truth or hidden trigger manifests;
+- execute PE files, shell commands, or arbitrary tools;
+- send evidence to a cloud model unless a future ADR explicitly enables it.
+
+See `docs/jev_ai/` and `docs/baseline/28_JEV_AI_SPEC.md` through `31_JEV_AI_OPERATIONAL_GUARDRAILS.md`.
+
+## Dataset policy
+
+The ZIP intentionally contains an **empty `datasets/` directory**. Put EMBER/BODMAS or other locally acquired datasets there after extraction. Dataset files are not included in V3.
+
+Recommended local layout after you add data:
+
+```text
+datasets/
+├── ember2018/
+├── bodmas/
+├── calibration_d1/
+└── derived/              # generated splits/features; keep out of Git
+```
+
+Do not commit datasets. Do not expose blind-evaluation labels to the detector or Jev AI.
+
+## Start order
+
+Read:
+
+1. `docs/baseline/00_PROJECT_BASELINE.md`
+2. `docs/baseline/05_ARCHITECTURE.md`
+3. `docs/baseline/07_DATABASE_SPEC.md`
+4. `docs/baseline/09_BACKEND_SPEC.md`
+5. `docs/baseline/10_API_CONTRACT.md`
+6. `docs/baseline/11_FRONTEND_SPEC.md`
+7. `docs/baseline/13_AI_RAG_SPEC.md`
+8. `docs/baseline/28_JEV_AI_SPEC.md`
+9. `docs/baseline/29_JEV_AI_DATA_CONTRACT.md`
+10. `docs/baseline/30_JEV_AI_INTEGRATION_SPEC.md`
+11. `docs/baseline/31_JEV_AI_OPERATIONAL_GUARDRAILS.md`
+12. `docs/plans/MASTER_PLAN_V3.md`
+
+## Quick start
+
+```bash
+cp .env.example .env
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+pip install -e '.[dev]'
+pytest -q
+```
+
+Docker:
+
+```bash
+docker compose up --build
+```
+
+- Backend: `http://localhost:8000`
+- OpenAPI: `http://localhost:8000/docs`
+- Frontend: `http://localhost:8501`
+- LM Studio Jev AI endpoint: configured by `XS_JEV_AI_BASE_URL` and optional by default.
+
+## LM Studio / Jev AI
+
+1. Load the Jev-compatible local model in LM Studio.
+2. Start LM Studio's OpenAI-compatible local server.
+3. Set `XS_JEV_AI_ENABLED=true`.
+4. Set `XS_JEV_AI_BASE_URL`, for example `http://localhost:1234/v1` outside Docker or `http://host.docker.internal:1234/v1` for Docker Desktop.
+5. Set `XS_JEV_AI_MODEL` to the exact model identifier shown by LM Studio.
+6. Keep `XS_JEV_AI_ADVISORY_ONLY=true`.
+
+The exact Jev model architecture, context window, quantization and license are intentionally **TBD** until the actual model file you use is identified. V3 does not invent those properties.
+
+## Database V3
+
+Canonical migration head: `0002_v3_jev_ai_audit`.
+
+New tables:
+
+- `jev_ai_runs`: one auditable Jev AI invocation tied to an analysis job when applicable.
+- `jev_ai_feedback`: optional operator feedback on a Jev AI output.
+
+Jev prompts/responses are recorded only according to the configured retention policy; hashes and structured metadata are preferred over raw sensitive payloads.
+
+## Scientific boundary
+
+A Jev AI explanation is **not scientific evidence** for SC-01…SC-05. Scientific claims must come from frozen detector configurations and experiment outputs. Jev AI may explain or summarize that evidence but cannot create missing evidence.
+
+## V3 deliverables
+
+- V2 runnable detector skeleton preserved.
+- Microsoft SQL Server / Alembic V3 persistence design.
+- Backend + DB + AI implementation plans.
+- Separate Frontend implementation plans.
+- Jev AI model/runtime/data/API/security/evaluation specifications.
+- Jev AI local client/orchestrator skeleton.
+- Empty `datasets/` directory.
+- V3 manifest and validation scripts.

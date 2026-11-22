@@ -1,13 +1,18 @@
 from __future__ import annotations
 
-from logging.config import fileConfig
 import os
+import sys
+from logging.config import fileConfig
+from pathlib import Path
+
+backend_src = Path(__file__).resolve().parents[2] / "backend" / "src"
+if str(backend_src) not in sys.path:
+    sys.path.insert(0, str(backend_src))
 
 from alembic import context
 from sqlalchemy import engine_from_config, pool
-
-from xsentinel.storage.base import Base
-from xsentinel.storage import models  # noqa: F401
+from x_sentinel.database import models  # noqa: F401
+from x_sentinel.database.base import Base
 
 config = context.config
 if config.config_file_name is not None:
@@ -15,7 +20,7 @@ if config.config_file_name is not None:
 
 url = os.getenv("XS_MIGRATION_DATABASE_URL") or os.getenv("XS_DATABASE_URL")
 if url:
-    config.set_main_option("sqlalchemy.url", url.replace('%', '%%'))
+    config.set_main_option("sqlalchemy.url", url)
 
 target_metadata = Base.metadata
 
@@ -27,7 +32,7 @@ def run_migrations_offline() -> None:
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
         compare_type=True,
-        compare_server_default=True,
+        compare_server_default=False,
     )
     with context.begin_transaction():
         context.run_migrations()
@@ -44,7 +49,7 @@ def run_migrations_online() -> None:
             connection=connection,
             target_metadata=target_metadata,
             compare_type=True,
-            compare_server_default=True,
+            compare_server_default=False,
         )
         with context.begin_transaction():
             context.run_migrations()

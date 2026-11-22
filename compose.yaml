@@ -4,65 +4,117 @@ services:
     environment:
       POSTGRES_DB: xsentinel
       POSTGRES_USER: xsentinel
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env; see .env.example}
-    volumes:
-      - primary_history:/var/lib/postgresql/data
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes: [primary_history:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U xsentinel -d xsentinel"]
+      test: [CMD-SHELL, "pg_isready -U xsentinel -d xsentinel"]
       interval: 5s
       timeout: 3s
       retries: 20
-    mem_limit: 1g
   migrate:
-    build: .
-    image: project-dashboard:latest
+    build: ./research
+    image: project-research:integrated
     environment:
       XS_DATABASE_URL: postgresql+psycopg://xsentinel:${POSTGRES_PASSWORD}@postgres:5432/xsentinel
-    command: ["alembic", "-c", "database/alembic.ini", "upgrade", "head"]
-    healthcheck:
-      disable: true
+    command: [alembic, -c, database/alembic.ini, upgrade, head]
+    healthcheck: {disable: true}
     depends_on:
-      postgres:
-        condition: service_healthy
-    security_opt: ["no-new-privileges:true"]
+      postgres: {condition: service_healthy}
   backend:
-    image: project-dashboard:latest
+    build: ./research
+    image: project-research:integrated
     environment:
       XS_DATABASE_URL: postgresql+psycopg://xsentinel:${POSTGRES_PASSWORD}@postgres:5432/xsentinel
-      OMP_NUM_THREADS: 4
       XS_RESEARCH_ROOT: /app/outputs/releases/jstis-m3-v1
-    command: ["uvicorn", "xsentinel.service.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
-    ports: ["0.0.0.0:8000:8000"]
+      XS_ROOT_PATH: /research
+      OMP_NUM_THREADS: 4
+    command: [uvicorn, 'xsentinel.service.api:create_app', --factory, --host, 0.0.0.0, --port, '8000']
     volumes:
-      - ./outputs/primary:/app/outputs/primary:ro
-      - ./outputs/releases/jstis-m3-v1:/app/outputs/releases/jstis-m3-v1:ro
-      - ./data/primary:/app/data/primary:ro
+      - ./research/outputs/primary:/app/outputs/primary:ro
+      - ./research/outputs/releases/jstis-m3-v1:/app/outputs/releases/jstis-m3-v1:ro
+      - ./research/data/primary:/app/data/primary:ro
     depends_on:
-      migrate:
-        condition: service_completed_successfully
+      migrate: {condition: service_completed_successfully}
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=2)"]
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=3)"]
       interval: 10s
-      timeout: 3s
+      timeout: 5s
       retries: 12
-      start_period: 15s
     cpus: 4
     mem_limit: 4g
-    security_opt: ["no-new-privileges:true"]
-  dashboard:
-    build: .
-    image: project-dashboard:latest
+  platform-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
-      XS_API_BASE_URL: http://backend:8000
+      ACCEPT_EULA: 'Y'
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    volumes: [platform_mssql:/var/opt/mssql]
+    healthcheck:
+      test: [CMD-SHELL, '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$${MSSQL_SA_PASSWORD}" -C -Q "SELECT 1" || /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P "$${MSSQL_SA_PASSWORD}" -Q "SELECT 1"']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    mem_limit: 4g
+  platform-migrate:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    image: project-platform:integrated
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      XS_DATABASE_URL: mssql+pyodbc://sa:${MSSQL_SA_PASSWORD}@platform-db:1433/xsentinel?driver=ODBC+Driver+17+for+SQL+Server&TrustServerCertificate=yes
+      XS_EXPECTED_DB_REVISION: 0002_v3_jev_ai_audit
+    command: [sh, -c, 'python scripts/ensure_database.py && alembic -c database/alembic.ini upgrade head']
     depends_on:
-      backend:
-        condition: service_healthy
-    ports: ["0.0.0.0:8501:8501"]
-    cpus: 4
-    mem_limit: 8g
+      platform-db: {condition: service_healthy}
+  platform-api:
+    image: project-platform:integrated
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      XS_DATABASE_URL: mssql+pyodbc://sa:${MSSQL_SA_PASSWORD}@platform-db:1433/xsentinel?driver=ODBC+Driver+17+for+SQL+Server&TrustServerCertificate=yes
+      XS_DATABASE_REQUIRED: 'true'
+      XS_EXPECTED_DB_REVISION: 0002_v3_jev_ai_audit
+      XS_DEMO_MODE: ${XS_DEMO_MODE:-true}
+      XS_JEV_AI_ENABLED: ${XS_JEV_AI_ENABLED:-false}
+      XS_JEV_AI_BASE_URL: ${XS_JEV_AI_BASE_URL:-http://host.docker.internal:1234/v1}
+    extra_hosts: ['host.docker.internal:host-gateway']
     volumes:
-      - ./outputs/primary:/app/outputs/primary:ro
-      - ./data/primary:/app/data/primary:ro
-    security_opt: ["no-new-privileges:true"]
+      - ./configs:/app/configs:ro
+      - ./artifacts:/app/artifacts
+      - ./models:/app/models:ro
+    depends_on:
+      platform-migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    mem_limit: 4g
+  gateway:
+    image: nginx:1.28-alpine
+    volumes: [./infrastructure/nginx/integrated.conf:/etc/nginx/conf.d/default.conf:ro]
+    ports: ['127.0.0.1:8000:8000']
+    depends_on:
+      backend: {condition: service_healthy}
+      platform-api: {condition: service_healthy}
+  dashboard:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/portal.Dockerfile
+    image: project-portal:integrated
+    environment:
+      XS_API_BASE_URL: http://gateway:8000/research
+      XS_PLATFORM_API_BASE_URL: http://gateway:8000
+      XS_PLATFORM_PAGE: /app/frontend/platform.py
+    ports: ['127.0.0.1:8501:8501']
+    depends_on:
+      gateway: {condition: service_started}
+    mem_limit: 4g
 volumes:
   primary_history:
+  platform_mssql:
