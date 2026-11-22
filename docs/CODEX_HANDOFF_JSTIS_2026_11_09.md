@@ -43,3 +43,11 @@ Trước khi tiếp tục phải kiểm live receipts/log, không mặc định 
 Fresh exclusion ledger622688knownIDs; bảy roles được cấp từ metadata, sourceID crossdataset overlap0. Attacker cả hai dataset fit200K/selection10K/development10K balanced. V3 giữ80originalis_pe0/220000 records, không sửa flag. SHA disjoint không loại near duplicates/family/time/external exposure.
 
 Không ghi global memory nếu user không yêu cầu. Đây chỉ là handoff trong project được user cho phép sửa.
+
+## Cập nhật backend 22/11/2026
+
+Backend/dashboard đã tích hợp 48 profile M3 fresh-data, giữ nguyên 108 primary
+bundle IDs và artifact nghiên cứu cũ. Xem `docs/reviews/BACKEND_M3_IMPLEMENTATION_2026_11_22.md`
+cho phạm vi kiểm chứng, release, migration, backup và trạng thái runtime.
+Migration 0003 và live API→PostgreSQL→history đã chạy thật; 168 kết quả lịch sử
+cũ giữ nguyên digest. Không suy trạng thái backend thành hiệu quả phòng thủ mới.

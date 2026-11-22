@@ -28,7 +28,21 @@ def primary_catalog(dataset, root='outputs/primary'):
 
 def experiment_label(key):
     family, seed, rate = key
-    return f'{FAMILY_NAMES[family]} · Seed {seed} · Poison {100*rate:g}% of fit'
+    return f'{FAMILY_NAMES.get(family, family)} · Seed {seed} · Poison {100*rate:g}% of fit'
+
+
+def api_catalog(entries, dataset, study_id=None):
+    """Use server identities and capabilities; never infer IDs from local files."""
+    catalog = {}
+    for entry in entries:
+        if entry['dataset'] != dataset or entry.get('study_id') != study_id:
+            continue
+        key = (entry['family'], entry['seed'], entry['rate'])
+        variants = ('reduced','full') if entry.get('study_id') else (entry['variant'],)
+        for variant in variants:
+            if 'X_primary_'+variant in entry['thresholds']:
+                catalog.setdefault(key,{})[variant] = entry
+    return catalog
 
 
 def preferred_method(thresholds, variant='reduced'):

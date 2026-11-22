@@ -1,5 +1,6 @@
 """Application-owned Vietnamese controls, modern cybersecurity theme, and rich presentation components."""
 from html import escape
+import os
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -10,6 +11,7 @@ LIGHT = (
     '--xs-bg:#f8fafc;'
     '--xs-bg-ambient:radial-gradient(circle at 15% 10%, rgba(2, 132, 199, 0.05) 0%, transparent 40%), radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.04) 0%, transparent 45%), #f8fafc;'
     '--xs-panel:rgba(255, 255, 255, 0.95);'
+    '--xs-overlay:#ffffff;'
     '--xs-card:#ffffff;'
     '--xs-text:#0f172a;'
     '--xs-muted:#64748b;'
@@ -43,6 +45,7 @@ DARK = (
     '--xs-bg:#080b11;'
     '--xs-bg-ambient:radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.08) 0%, transparent 40%), radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.07) 0%, transparent 45%), #080b11;'
     '--xs-panel:rgba(15, 23, 42, 0.75);'
+    '--xs-overlay:#111827;'
     '--xs-card:rgba(30, 41, 59, 0.7);'
     '--xs-text:#f8fafc;'
     '--xs-muted:#94a3b8;'
@@ -72,19 +75,42 @@ DARK = (
 )
 
 
-@st.dialog('Giới thiệu X-SENTINEL')
-def about():
+@st.dialog('Giới thiệu X-SENTINEL', width='large')
+def about(api_base=''):
+    if api_base:
+        from xsentinel.service.client import api_request
+        try:
+            entries = api_request(api_base, '/v1/bundles')
+            fresh = [e for e in entries if e.get('study_id') == 'jstis-fresh-m3-2026-11-10']
+            archive = [e for e in entries if not e.get('study_id')]
+            if fresh:
+                static = sum(e['kind']=='static' for e in fresh)
+                adaptive = sum(e['kind']=='adaptive' for e in fresh)
+                confirmed = sum(bool(e.get('confirmed')) for e in fresh)
+                scope = (f'**M3 fresh-data · 10/11/2026**: {len(fresh)} cấu hình '
+                         f'({static} static, {adaptive} adaptive), {confirmed}/{len(fresh)} đạt confirmation. '
+                         'Mỗi bundle mới hỗ trợ Reduced, Full, VMC, TADR và raw-kNN. '
+                         f'Kho primary cũ gồm {len(archive)} bundle, được giữ riêng để đối chiếu.')
+            else:
+                scope = f'**Kho primary cũ · 28/10/2026**: {len(archive)} bundle. API chưa công bố release M3 fresh-data.'
+        except RuntimeError:
+            scope = '**Catalog nghiên cứu**: chưa tải được từ API; chưa xác nhận số cấu hình đang phục vụ.'
+    else:
+        scope = '**Chế độ local**: sử dụng kho primary cũ. Chọn chế độ API để xem release M3 fresh-data đã công bố.'
     st.markdown('''
     ### X-SENTINEL · Demo nghiên cứu
     **Phân loại PE và chấm dấu hiệu đáng ngờ theo từng đầu vào.**
 
     - **Đơn vị thực hiện**: Nhóm 4 — Khoa An toàn Thông tin, Đại học FPT (Học kỳ Fall 2026).
-    - **Dữ liệu nghiên cứu**: EMBER2018/V2 và EMBER2024/V3; 54 cấu hình primary cố định, 108 bundle Reduced/Full. M5 chưa được đánh giá trong primary.
+    - **Dữ liệu nghiên cứu**: EMBER2018/V2 và EMBER2024/V3.
+    ''')
+    st.markdown(scope)
+    st.markdown('''
     - **Ba nhóm đặc trưng không chồng lặp**: Structural (cấu trúc PE), Behavioral (import/export tĩnh), Metadata (byte, entropy và chuỗi). Behavioral không phải nhật ký thực thi.
     - **Reduced — VMC + BGS**: tập trung SHAP theo nhóm và tín hiệu SHAP Behavioral có điều kiện, không cần mô hình sạch bổ trợ.
-    - **Full — VMC + BPG**: thêm chênh lệch dự đoán của mô hình Behavioral sạch; cần tài nguyên sạch và không luôn hơn Shadow.
-    - **Giới hạn**: các đòn đầu độc/thích nghi được đánh giá trong không gian đặc trưng. Trigger phân tán và thích nghi đa view vẫn làm detector thất bại trong các trường hợp đã thử. Audit binary lành chưa chứng minh trigger đầy đủ trên malware hoạt động.
-    - **Ứng dụng**: Streamlit, FastAPI và lịch sử PostgreSQL. Kết quả nghiên cứu ngày 28/10/2026 được tổng hợp tại trang Nghiên cứu; không phải phép đo live của lượt phân tích hiện tại.
+    - **Full — VMC + BPG**: thêm chênh lệch dự đoán của mô hình Behavioral sạch; cần tài nguyên sạch và không có ưu thế phổ quát.
+    - **Giới hạn**: đánh giá đầu độc/thích nghi trong không gian đặc trưng. Attacker VMC-aware đã vượt qua detector trong nghiên cứu M3 mới. Chưa chứng minh malware sau gắn trigger vẫn thực thi đúng chức năng. M5 không nằm trong bộ phương pháp M3 mới.
+    - **Ứng dụng**: Streamlit, FastAPI và lịch sử PostgreSQL. Trang Nghiên cứu hiển thị kết quả của đợt nghiên cứu được chọn; các số tổng hợp không phải phép đo của đầu vào đang phân tích.
     ''')
     st.caption('Phân loại file và cảnh báo trigger là hai kết quả riêng, có dùng chung tín hiệu của mô hình. Chưa có cảnh báo không chứng nhận file an toàn; mục tiêu FPR chỉ được hiệu chỉnh trên calibration.')
     st.link_button('Mở Repository GitHub của nhóm', GITHUB)
@@ -122,8 +148,7 @@ def controls(api_connected=False):
                     choice = st.selectbox('Chủ đề hiển thị', ['Theo hệ thống', 'Sáng', 'Tối'], key='appearance')
                     st.button('Tải lại giao diện', help='Làm mới phần hiển thị, giữ nguyên kết quả phân tích trong phiên.', key='refresh_app')
                     if st.button('Giới thiệu đề tài', key='about_app'):
-                        about()
-                    st.divider()
+                        about(os.getenv('XS_API_BASE_URL','') if api_connected else '')
                     st.checkbox('Bảng quay video màn hình', key='record_screen')
 
     base = DARK if choice == 'Tối' else LIGHT
@@ -1259,6 +1284,8 @@ html {color-scheme:var(--xs-scheme);}
     color:var(--xs-text) !important;
 }
 [data-testid="stCaptionContainer"] p {color:var(--xs-muted) !important;}
+[data-testid="stCaptionContainer"] {color:var(--xs-muted) !important;opacity:1 !important;}
+[data-baseweb="select"] svg {fill:var(--xs-muted) !important;color:var(--xs-muted) !important;}
 [data-baseweb="select"] span, [data-baseweb="select"] input,
 [data-baseweb="popover"], [data-baseweb="menu"], [role="listbox"], [role="option"] {
     color:var(--xs-text) !important;
@@ -1277,6 +1304,27 @@ button[kind="secondary"] p, button[kind="secondary"] span {color:var(--xs-text) 
 button[kind="primary"] p, button[kind="primary"] span {color:var(--xs-on-accent) !important;}
 [data-testid="stMarkdownContainer"] a {color:var(--xs-accent) !important;}
 [data-testid="stCode"] button {color:var(--xs-text) !important;}
+/* Link buttons are anchors, so button[kind] rules do not style them. */
+[data-testid="stLinkButton"] a {
+    background:var(--xs-soft) !important;
+    color:var(--xs-text) !important;
+    border:1px solid var(--xs-border-strong) !important;
+    border-radius:10px !important;
+    text-decoration:none !important;
+}
+[data-testid="stLinkButton"] a p,
+[data-testid="stLinkButton"] a span {color:var(--xs-text) !important;}
+[data-testid="stLinkButton"] a:hover {background:var(--xs-soft-hover) !important;}
+[data-testid="stLinkButton"] a:focus-visible {outline:2px solid var(--xs-accent);outline-offset:3px;}
+[data-testid="stPopoverBody"], [role="dialog"] {
+    background:var(--xs-overlay) !important;
+    color:var(--xs-text) !important;
+    border:1px solid var(--xs-border) !important;
+}
+[data-testid="stPopoverBody"]>div {background:transparent !important;}
+[data-testid="stPopoverBody"] .st-key-record_screen {
+    border-top:1px solid var(--xs-border);padding-top:12px;margin-top:0;
+}
 .xs-meta-chip, .xs-view-text-group {min-width:0;}
 .xs-meta-chip code {overflow-wrap:anywhere;word-break:break-all;}
 .xs-data-table {overflow:auto;max-height:580px;border:1px solid var(--xs-border);border-radius:10px;margin:10px 0 18px;background:var(--xs-panel);font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;}

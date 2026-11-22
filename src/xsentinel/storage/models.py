@@ -111,7 +111,7 @@ class DetectorScore(Base):
     score: Mapped[float] = mapped_column(Float, nullable=False)
     diagnostics: Mapped[dict] = mapped_column(JSON_TYPE, nullable=False, default=dict, server_default=text("'{}'::jsonb"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
-    __table_args__ = (CheckConstraint("detector_code IN ('M1','M2','M3','M4','M5','TADR','STRIP','M3_view_mass','M4_shap_behavioral_conflict','M4_prob_gap','X_primary_reduced','X_primary_full')", name="detector_code_allowed"),)
+    __table_args__ = (CheckConstraint("detector_code IN ('M1','M2','M3','M4','M5','TADR','STRIP','M3_view_mass','M4_shap_behavioral_conflict','M4_prob_gap','X_primary_reduced','X_primary_full','raw_knn_top32')", name="detector_code_allowed"),)
 
 
 class Alert(Base):

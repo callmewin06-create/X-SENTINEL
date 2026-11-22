@@ -2,7 +2,7 @@ import os
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
-REVISION = '0002_primary_scores'
+REVISION = '0003_research_scores'
 
 
 def database_engine(url=None):

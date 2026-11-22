@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 import pandas as pd
 import streamlit as st
 from xsentinel.detection.detector import Detector
-from xsentinel.dashboard_catalog import primary_catalog, experiment_label, preferred_method
+from xsentinel.dashboard_catalog import primary_catalog, api_catalog, experiment_label, preferred_method
 from xsentinel.dashboard_input import context_key, prepare_input, reader_signature
 from xsentinel.dashboard_presentation import explain_result, feature_rows, friendly_error, method_name, format_size, VIEW_NAMES, VIEW_HELP
 from xsentinel.dashboard_chrome import controls, contribution_chart, render_verdict_card
@@ -320,18 +320,72 @@ if page == 'Lịch sử':
 
 st.title('Nghiên cứu' if page == 'Nghiên cứu' else 'Phân tích file PE')
 if page == 'Nghiên cứu':
-    render_research_summary(themed_table)
+    if api_base:
+        try:
+            studies = api_request(api_base, '/v1/studies')
+            if studies:
+                fresh = api_request(api_base, '/v1/studies/' + studies[0]['id'])
+                st.subheader('M3 fresh-data · 10/11/2026')
+                st.caption('48 cấu hình đã đánh giá; số liệu tổng hợp độc lập với lịch sử phân tích từng mẫu. Khoảng tin cậy từng cấu hình là CP95 pointwise; SD giữa seed không phải CI gộp.')
+                st.warning('Thí nghiệm trong không gian vector; chưa chứng minh malware sau gắn trigger vẫn thực thi đúng chức năng.')
+                st.warning('Attacker VMC-aware đã vượt qua detector trong đánh giá này. Các số liệu không chứng minh phòng thủ hiệu quả phổ quát.')
+                summary_rows = fresh['macro_seed_summary']
+                available_cohorts = sorted({r['cohort'] for r in summary_rows})
+                cohort = st.selectbox('Cohort kết quả tổng hợp', available_cohorts,key='fresh_cohort')
+                summary_dataset = st.selectbox('Dataset kết quả tổng hợp',['EMBER2018','EMBER2024'],key='fresh_dataset')
+                attack_labels = sorted({r['kind']+' · '+r['label'] for r in summary_rows})
+                attack_label = st.selectbox('Attacker kết quả tổng hợp',attack_labels,key='fresh_attacker')
+                subset = [r for r in summary_rows if r['cohort']==cohort and r['dataset']==summary_dataset
+                          and r['kind']+' · '+r['label']==attack_label]
+                asr_rows = [r for r in fresh.get('asr_macro_seed_summary',[]) if r['cohort']==cohort
+                            and r['dataset']==summary_dataset and r['kind']+' · '+r['label']==attack_label]
+                if asr_rows:
+                    asr = asr_rows[0]
+                    st.caption('ASR trước phòng thủ (trung bình seed): '+
+                        ('N/A' if asr['macro_asr'] is None else f"{100*asr['macro_asr']:.2f}%")+
+                        f" · {asr['valid_rate_cells']} cell có mẫu số hợp lệ; không gộp các ID lặp thành thử nghiệm độc lập.")
+                themed_table(pd.DataFrame([{'Phương pháp':method_name(r['method']),'Số seed':r['seeds'],
+                    'Recall trung bình (%)':None if r['macro_recall'] is None else 100*r['macro_recall'],
+                    'SD recall (điểm %)':None if r['recall_sample_sd'] is None else 100*r['recall_sample_sd'],
+                    'FPR trung bình (%)':None if r['macro_fpr'] is None else 100*r['macro_fpr'],
+                    'ASR sau phòng thủ (%)':None if r['macro_post_defense_asr'] is None else 100*r['macro_post_defense_asr']}
+                    for r in subset]))
+                with st.expander('Từng cấu hình: ASR, mẫu số, CI, confirmation và ngưỡng'):
+                    st.json(fresh['per_profile'])
+            else:
+                st.info('Bản M3 mới chưa được kích hoạt: chờ hoàn tất đối chiếu toàn bộ điểm số.')
+                render_research_summary(themed_table)
+        except Exception as error:
+            show_error(error)
+            st.stop()
+    else:
+        render_research_summary(themed_table)
 st.caption('Chọn đầu vào, đọc hai kết luận và mở giải thích khi cần.')
 st.markdown('<div class="xs-section-title"><span>BƯỚC 1</span> CẤU HÌNH BỘ MÔ HÌNH VÀ CHẾ ĐỘ PHÒNG THỦ</div>', unsafe_allow_html=True)
 model_column, variant_column = st.columns(2)
 dataset = model_column.selectbox('Bộ mô hình', ['EMBER2018', 'EMBER2024'], key='dataset',
                        help='EMBER2018 dùng schema V2 với 2.381 chiều; EMBER2024 dùng V3 với 2.568 chiều. Không dùng chéo model/schema.')
-catalog = primary_catalog(dataset)
+try:
+    if api_base:
+        server_entries = api_request(api_base, '/v1/bundles')
+        study_ids = sorted({e['study_id'] for e in server_entries if e.get('study_id')})
+        releases = study_ids + [None]
+        study_id = model_column.selectbox('Đợt nghiên cứu', releases,
+            format_func=lambda v: 'M3 fresh-data · 10/11/2026' if v else 'Primary archive · 28/10/2026', key='release')
+        catalog = api_catalog(server_entries,dataset,study_id)
+    else:
+        study_id = None
+        catalog = primary_catalog(dataset)
+except Exception as error:
+    show_error(error)
+    st.stop()
 if not catalog:
     st.warning('Chưa có bộ mô hình nghiên cứu cho dataset này.')
     st.stop()
 preferences = st.session_state.setdefault('preferences', {})
 prefs = preferences.setdefault(dataset, {'experiment': next(iter(catalog)), 'variant': 'reduced', 'method': None})
+if prefs['experiment'] not in catalog:
+    prefs.update(experiment=next(iter(catalog)),variant='reduced',method=None)
 custom_path = None
 experiment = prefs['experiment']
 if page == 'Nghiên cứu':
@@ -356,14 +410,13 @@ if page == 'Nghiên cứu':
             if st.checkbox('Dùng đường dẫn bundle riêng', key='custom_enabled'):
                 custom_path = st.text_input('Đường dẫn bundle', key='custom_path')
                 st.caption('Bundle được kiểm tra schema và checksum. Bản archive giữ công thức riêng, không được gộp với primary.')
-path = Path(custom_path) if custom_path is not None else Path(catalog[prefs['experiment']][prefs['variant']])
+path = None if api_base else (Path(custom_path) if custom_path is not None else Path(catalog[prefs['experiment']][prefs['variant']]))
 try:
-    state = json.loads((path / 'bundle.json').read_text(encoding='utf8'))
+    state = catalog[prefs['experiment']][prefs['variant']] if api_base else json.loads((path / 'bundle.json').read_text(encoding='utf8'))
     if state.get('dataset', 'EMBER2018') != dataset:
         raise ValueError('Bundle dataset mismatch')
-    signature = bundle_signature(path, state)
-    relative = path.resolve().relative_to(Path('outputs/primary').resolve()).as_posix() if api_base else str(path)
-    identity = hashlib.sha256(relative.encode() + b'\0' + (path / 'bundle.json').read_bytes()).hexdigest()
+    signature = state['id'] if api_base else bundle_signature(path, state)
+    identity = state['id'] if api_base else hashlib.sha256(str(path).encode() + b'\0' + (path / 'bundle.json').read_bytes()).hexdigest()
     methods = list(state['thresholds'])
     preferred = prefs.get('method')
     if preferred not in methods:
@@ -386,8 +439,11 @@ with st.expander('Thông tin bộ mô hình đang dùng'):
     st.write('Schema:', schema, '· Protocol:', state.get('method_version', 'archive'))
     st.write(f"Ngưỡng cảnh báo đã cố định: {state['thresholds'][method]:.6f}")
     st.caption('M5 không được kiểm chứng trong primary. Behavioral là import/export tĩnh, không phải nhật ký chạy file.')
-    evidence_path = path.parent / 'result.json'
-    if evidence_path.exists():
+    evidence_path = path.parent / 'result.json' if path else None
+    if api_base and state.get('study_id'):
+        st.caption('Đã qua confirmation.' if state['confirmed'] else 'Chưa đạt confirmation; cấu hình vẫn được giữ trong kết quả.')
+        st.write('Attacker:',state['kind'], '· Domain:',state['domain'], '· Objective:',state['objective'])
+    if evidence_path and evidence_path.exists():
         evidence = json.loads(evidence_path.read_text(encoding='utf8'))
         st.caption('Cấu hình đã qua screening và confirmation.' if evidence.get('independently_confirmed_strong_and_stealth')
                    else 'Cấu hình chưa qua screening/confirmation strong-and-stealth. Giữ để thể hiện đầy đủ kết quả thí nghiệm.')
@@ -421,7 +477,11 @@ if kind != 'demo':
 else:
     data = None
     name = 'Mẫu reference demo'
-    digest = 'reference:' + signature
+    demo_name = 'reference_benign'
+    if api_base:
+        demo_name = st.selectbox('Mẫu minh họa',state['demos'],key='demo_name')
+        name = demo_name
+    digest = demo_name + ':' + signature
     st.info('Mẫu reference có sẵn dùng để minh họa thao tác. Đây chưa phải kiểm chứng trên file độc lập.')
 
 context = context_key(identity, signature, method, kind, name, digest, schema, reader_version)
@@ -437,9 +497,16 @@ if st.button('Phân tích và lưu' if api_base else 'Phân tích', type='primar
     try:
         with st.status('Đang xử lý đầu vào', expanded=True) as status:
             st.write('1 · Nạp và kiểm tra bộ mô hình.')
-            detector, lock = load_detector(str(path.resolve()), signature, dataset)
+            if not api_base:
+                detector, lock = load_detector(str(path.resolve()), signature, dataset)
             st.write('2 · Đọc đầu vào và trích đặc trưng đúng schema.')
-            prepared = prepare_input(kind, data, name, schema, detector.reference)
+            if api_base and kind == 'demo':
+                demo = api_request(api_base, '/v1/bundles/' + identity + '/demo?name=' + demo_name)
+                if demo['schema'] != schema:
+                    raise ValueError('Demo schema mismatch')
+                prepared = prepare_input(kind, data, name, schema, [demo['features']])
+            else:
+                prepared = prepare_input(kind, data, name, schema, None if api_base else detector.reference)
             st.write('3 · Tính điểm phân loại và cảnh báo.')
             rpc_ms = None
             if api_base:

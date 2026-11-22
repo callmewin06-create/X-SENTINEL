@@ -23,6 +23,12 @@ def _catalogue():
 def demo_ground_truth(state, x, requested=False):
     if not requested:
         return None
+    if state.get('bundle_format') == 'xsentinel-jstis-runtime-v1':
+        digest = vector_digest(x)
+        for name, entry in state.get('demos', {}).items():
+            if entry['vector_sha256'] == digest:
+                return {**entry, 'demo_name':name}
+        return None
     entry = _catalogue().get(catalogue_key(state))
     if entry is None or entry['vector_sha256'] != vector_digest(x):
         return None

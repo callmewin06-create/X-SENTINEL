@@ -11,7 +11,11 @@ def api_request(base, path, payload=None):
         with urlopen(req,timeout=90) as response:
             return json.load(response)
     except HTTPError as exc:
-        detail = json.loads(exc.read()).get('detail','Request failed')
+        raw = exc.read()
+        try:
+            detail = json.loads(raw).get('detail','Request failed')
+        except (ValueError,AttributeError):
+            detail = 'Request failed; server returned a non-JSON error'
         raise RuntimeError(f'API {exc.code}: {detail}') from None
     except (URLError,TimeoutError):
         raise RuntimeError('Cannot reach analysis/history API; no saved result confirmed') from None

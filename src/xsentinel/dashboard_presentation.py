@@ -4,6 +4,7 @@ METHOD_NAMES = {
     'M3_view_mass': 'VMC · Tỷ trọng SHAP theo nhóm',
     'M4_shap_behavioral_conflict': 'BGS · Tín hiệu SHAP Behavioral',
     'M4_prob_gap': 'BPG · Chênh lệch dự đoán Behavioral', 'TADR': 'TADR', 'STRIP': 'STRIP',
+    'raw_knn_top32': 'Raw kNN · Bất thường đặc trưng đầu vào',
 }
 VIEW_NAMES = {'structural': 'Structural · Cấu trúc PE', 'behavioral': 'Behavioral · Import/export',
               'metadata': 'Metadata · Byte và chuỗi'}
@@ -57,6 +58,7 @@ def explain_result(result):
         'M4_shap_behavioral_conflict': 'BGS kết hợp (1 − p_mã_độc) với phần dương của tổng SHAP Behavioral, chia cho tổng SHAP tuyệt đối. Tổng SHAP có dấu được cộng trước khi lấy phần dương; đây là M4_shap_behavioral_conflict trong bundle.',
         'M4_prob_gap': 'BPG = max(0, p_Behavioral_sạch − p_mô_hình_chính). Đây là M4_prob_gap trong bundle; dự đoán sạch bổ trợ dùng đặc trưng import/export tĩnh.',
         'TADR': 'TADR đo tỷ trọng SHAP tuyệt đối tập trung ở một đặc trưng mạnh nhất.',
+        'raw_knn_top32': 'Khoảng cách kNN trung bình sau signed-log và chuẩn hóa, trên 32 chiều chọn bằng phương sai của reference lành. Đây là baseline bất thường đầu vào, không phải bằng chứng xác nhận trigger.',
         'STRIP': 'STRIP dùng 1 trừ entropy nhị phân trung bình khi trộn vector với mẫu reference. Các vector trộn chưa chắc tương ứng file PE hợp lệ.',
     }
     signal_lines = []

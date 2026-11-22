@@ -33,7 +33,7 @@ class VectorRequest(BaseModel):
 def create_app(engine=None, registry=None):
     engine = engine if engine is not None else database_engine()
     registry = registry if registry is not None else BundleRegistry(os.getenv('XS_BUNDLE_ROOT','outputs/primary'))
-    app = FastAPI(title='X-SENTINEL calibrated analysis and history',version='0.2.0')
+    app = FastAPI(title='X-SENTINEL calibrated analysis and history',version='0.3.0')
 
     _cached_ready = None
     _cached_ready_time = 0.0
@@ -68,6 +68,29 @@ def create_app(engine=None, registry=None):
     def bundles():
         return registry.listing()
 
+    @app.get('/v1/studies')
+    def studies():
+        return registry.study.listing()
+
+    @app.get('/v1/studies/{study_id}')
+    def study_results(study_id:str):
+        from xsentinel.service.study import STUDY_ID
+        if study_id != STUDY_ID:
+            raise HTTPException(404,'Unknown study')
+        try:
+            return registry.study.results()
+        except KeyError:
+            raise HTTPException(404,'Study not published')
+
+    @app.get('/v1/bundles/{bundle_id}/demo')
+    def demo(bundle_id:str, name:str='reference_benign'):
+        try:
+            return registry.demo(bundle_id,name)
+        except KeyError:
+            raise HTTPException(404,'Unknown bundle or demo')
+        except (ValueError,FileNotFoundError) as exc:
+            raise HTTPException(422,str(exc))
+
     @app.post('/v1/analyze/vector')
     def analyze(req:VectorRequest):
         require_ready()
@@ -84,7 +107,7 @@ def create_app(engine=None, registry=None):
             metadata = req.input_metadata.model_dump(by_alias=True) if req.input_metadata else None
             return analyze_and_store(engine,registry,req.bundle_id,req.features,method,req.request_id,req.demo_mode,metadata)
         except KeyError:
-            raise HTTPException(404,'Unknown primary bundle')
+            raise HTTPException(404,'Unknown bundle')
         except RequestConflict as exc:
             raise HTTPException(409,str(exc))
         except (ValueError,FileNotFoundError) as exc:

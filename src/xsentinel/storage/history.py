@@ -11,6 +11,15 @@ from xsentinel.service.scoring import input_digest,score_input
 from xsentinel.service.input_metadata import stable_metadata
 from xsentinel.demo_provenance import demo_ground_truth
 
+PROVENANCE_KEYS = ('dataset','family','seed','rate','variant','study_id','profile_id',
+                   'kind','domain','selector','objective','confirmed','fingerprint')
+
+
+def history_value(metadata, result, key):
+    # False confirmation is evidence, not a missing value.
+    sources = (metadata, result.get('experiment',{}), result)
+    return next((source[key] for source in sources if source.get(key) is not None), None)
+
 
 class RequestConflict(ValueError):
     pass
@@ -43,7 +52,8 @@ def analyze_and_store(engine, registry, identity, features, method, request_id, 
         job_id = uuid.uuid4()
         result.update({'request_id':request_id,'analysis_id':str(job_id),'bundle_id':identity,
                        'input_sha256':digest,'demo_mode':demo_mode,'saved':True,
-                       'experiment':{k:entry[k] for k in ('dataset','family','seed','rate','variant')},
+                       'experiment':{k:entry[k] for k in PROVENANCE_KEYS if k in entry},
+                       'provenance':entry['state'].get('provenance'),
                        'created_at':started.isoformat()})
         if input_metadata is not None:
             result['input_metadata'] = input_metadata
@@ -52,7 +62,8 @@ def analyze_and_store(engine, registry, identity, features, method, request_id, 
         session.execute(insert(ModelVersion).values(id=model_id,name=entry['dataset']+'_'+entry['variant'],
             version=identity,sha256=state['hashes']['main.txt'],config_hash=config_hash,
             metadata_json={'schema':state['schema'],'protocol':state['method_version'],
-                           **{k:entry[k] for k in ('dataset','family','seed','rate','variant')},
+                           **{k:entry[k] for k in PROVENANCE_KEYS if k in entry},
+                           'provenance':state.get('provenance'),
                            'bundle_path':entry['relative_path'],'hashes':state['hashes']}
             ).on_conflict_do_nothing(index_elements=['name','version']))
         job = AnalysisJob(id=job_id,request_id=request_id,model_version_id=model_id,
@@ -81,8 +92,8 @@ def recent_analyses(engine, limit=50):
             .join(ModelVersion,ModelVersion.id==AnalysisJob.model_version_id)
             .order_by(AnalysisJob.created_at.desc(),AnalysisJob.id.desc()).limit(limit)).all()
         return [{'request_id':j.request_id,'created_at':j.created_at.isoformat(),'model':m.name,
-                 **{k:(m.metadata_json.get(k) or r.result_json.get('experiment', {}).get(k)
-                       or r.result_json.get(k)) for k in ('dataset','family','seed','rate','variant')},
+                 **{k:history_value(m.metadata_json,r.result_json,k) for k in PROVENANCE_KEYS},
+                 'provenance':r.result_json.get('provenance'),
                  'bundle_id':m.version,'method':j.config_version,'demo_mode':j.demo_mode,
                  'malware_probability':r.malware_score,'main_classification':r.result_json['main_classification'],
                  'backdoor_alert':r.result_json['backdoor_alert'],'elapsed_ms':r.latency_ms,
