@@ -1,0 +1,32 @@
+{
+  "schema_version": "phuc-original-function-v1",
+  "sample_id": "",
+  "original_sha256": "",
+  "oracle_id": "",
+  "oracle_version": "",
+  "oracle_rationale": "",
+  "runtime": {
+    "os": "",
+    "engine": "",
+    "version": ""
+  },
+  "execution_utc": "",
+  "oracle_source_path": "",
+  "oracle_source_sha256": "",
+  "checks": [
+    {
+      "name": "",
+      "criterion_kind": "",
+      "expected": null,
+      "observed": null,
+      "passed": false
+    }
+  ],
+  "raw_logs": [
+    {
+      "path": "evidence/",
+      "sha256": ""
+    }
+  ],
+  "claims_scope": "sample-specific original functionality only"
+}

@@ -1,0 +1,20 @@
+X-SENTINEL - BAN GUI THAY REVIEW NGAY 03/12/2026
+01: Paper Word. 02: PDF journal. 03: Doi chieu17gop y. 04: ZIP gom paper, response, source LaTeX va phu luc.
+Day la ban xuat de gui/doi chieu, hash trung file goc. Khi sua paper tiep, cap nhat lai ban xuat nay tu source, khong sua song song hai ban.
+Van con M8, legacy extractor parity va ho so tac gia chua chot; chua ket luan du dieu kien nop JSTIS.
+
+BAN DO PROJECT:
+research/: code va tests nghien cuu.
+data/, outputs/, research/outputs/: du lieu, models, protocol va evidence goc.
+output/: paper, template, goi ban giao va reports. Cac folder ngay09/11,10/11,26/11 van la input cua builder.
+output/jstis_independent_completion_2026_11_29/archive_drafts_2026_12_04/: cac ban nhap cu da gom.
+output/jstis_independent_completion_2026_11_29/final_article_2026_12_03_v3/: source article hien tai.
+output/jstis_independent_completion_2026_11_29/final_word_2026_12_03_v5/: Word authoring hien tai.
+output/jstis_independent_completion_2026_11_29/final_repro_2026_12_03/scientific_evidence_v2.zip: evidence515.9MiB; giu o vi tri goc.
+src/, backend/, frontend/, database/, infrastructure/: thanh phan he thong.
+incoming/, source_materials/: tai lieu nguon nhan tu nhom.
+docs/: huong dan/ke hoach. .git/: lich su. .venv/: runtime nghien cuu.
+tmp/revision_artifact_check/reproduced_analysis/:15ket qua phan tich rieng duoc giu lai.
+
+Giu duong dan cac input nghien cuu. Khong xoa nguyen output/outputs/tmp.
+Nhat ky don dep: output/cleanup_audit_2026_12_04/DELETE_ACTIONS.json

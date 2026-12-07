@@ -1,0 +1,7 @@
+Phúc giải nén gói, mở 00_DOC_TRUOC_VI.md (hoặc README.txt), làm theo đúng mục Windows/Kali trên VM của m.
+
+Việc cần m làm là kiểm kê corpus gốc, khai VM/nguồn mẫu và tiêu chí kiểm chức năng malware. Không phải chạy lại hai fixture C2 đã có kết quả. Gói có sẵn lệnh verify, kiểm kê, tests, validate và pack.
+
+Sau khi điền PHUC_ANSWERS.json với cohort.csv và thêm logs nếu có, chạy lệnh pack để tạo PHUC_GUI_LAI_01.zip (ở thư mục bên ngoài gói) rồi gửi lại t file đó. Chưa có mẫu gốc/oracle thì ghi rõ blocker và vẫn gửi report; đừng điền PASS từ việc process sống hoặc parser đọc được.
+
+ZIP báo cáo không chứa EXE/DLL/malware. Có đủ input thì t sẽ kiểm lại và chốt harness/cặp original–edited cho bước functionality tiếp theo.
