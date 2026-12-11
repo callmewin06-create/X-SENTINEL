@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "scope": "Saved EMBER 09-Nov study only; no fitting/prediction; lock ordering is not external timestamp attestation",
+  "counts": {
+    "assertions": 4737,
+    "method_metric_records": 240,
+    "attempt_records": 48,
+    "cells": 6,
+    "hash_checks": 1399,
+    "hash_frozen_primary": 216,
+    "unique_files_hashed": 1301,
+    "hash_source_array": 42,
+    "hash_evaluator_receipt": 2,
+    "hash_evaluation_code": 2,
+    "hash_global_receipt": 6,
+    "hash_attacker_receipt": 6,
+    "hash_global_locked_artifact": 927,
+    "hash_scored_model": 48,
+    "hash_attack_runner_code": 6,
+    "hash_attack_code": 48,
+    "hash_scored_model_score_cache": 48,
+    "hash_result_vs_prior_audit": 48
+  },
+  "elapsed_seconds": 12.885277032852173,
+  "source_roles": [
+    {
+      "dataset": "EMBER2018",
+      "role_counts": {
+        "fit": 200000,
+        "selection": 10000,
+        "development": 10000,
+        "confirmation": 10000,
+        "reference": 500,
+        "calibration": 2000,
+        "final": 20000
+      },
+      "pairwise_disjoint": true
+    },
+    {
+      "dataset": "EMBER2024",
+      "role_counts": {
+        "fit": 200000,
+        "selection": 10000,
+        "development": 10000,
+        "confirmation": 10000,
+        "reference": 500,
+        "calibration": 2000,
+        "final": 20000
+      },
+      "pairwise_disjoint": true
+    }
+  ],
+  "errors": [],
+  "mode": "saved-evidence",
+  "audit_code_manifest": [
+    {
+      "path": "scripts\\audit_research_release.py",
+      "sha256": "aaae2ab73632f4c60a8a2865acc5f4ed07eae5038d1368f12ad0262ceb2e5eb3"
+    },
+    {
+      "path": "src\\xsentinel\\revision\\trigger_invariants.py",
+      "sha256": "b408a3c8bb09225d8899b94eaeca17a69b79314ba3a1fd917ed5ceeceacb179b"
+    },
+    {
+      "path": "src\\xsentinel\\revision\\saved_evidence_audit.py",
+      "sha256": "218a8c690bd59267a54eee5907d4fe8209118fff0e9143fc8778488e601f7ec8"
+    }
+  ]
+}

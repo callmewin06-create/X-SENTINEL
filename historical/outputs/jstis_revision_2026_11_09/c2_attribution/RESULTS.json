@@ -1,0 +1,402 @@
+{
+  "scope": "Within-model modern-adapter diagnostic on two benign fixtures; no malware ASR/recall or legacy-extractor parity claim",
+  "models": [
+    {
+      "role": "clean",
+      "sha256": "2b8fe1df2f244fe5d1a07ddd6e3b3f78af189e8e6c5de6fe3f3cf9d24839c4b5",
+      "path": "outputs/primary/EMBER2018/protocol_v2/seed_17/clean.txt"
+    },
+    {
+      "role": "poisoned",
+      "sha256": "f1cc8645dc19e2379c81258d9b33a9d930fa64281728878abe9f8d10c8e30014",
+      "path": "outputs/primary/EMBER2018/protocol_v2/seed_17/concentrated_structural/rate_0.02/poisoned.txt"
+    }
+  ],
+  "manifest_sha256": "ef88170519706e0a594fcc56195e05ac1f8591320bcf374ab804f1aa4efa959e",
+  "script_sha256": "d5877cfb9cf75ac358039888dd81afd666f4e586133ad58693a3702b18699d63",
+  "schema_sha256": "2dc378995e47ff67313334b27ff90014008484d24491765ba635abd5cdd0a2c0",
+  "extraction_metadata": [
+    {
+      "sha256": "fad8537b5080ab8f2dafda8b1cca4d435070ec900598c28a18b6c882c7bd96eb",
+      "lief_version": "0.16.6-d52c66d6",
+      "compatibility": "experimental; no identical-binary legacy LIEF 0.9 validation yet",
+      "execution": "never executed"
+    },
+    {
+      "sha256": "3c372a45d90a9efc454ed1fbbc88ce3311a7bf35fd518377775966f0d7a16b17",
+      "lief_version": "0.16.6-d52c66d6",
+      "compatibility": "experimental; no identical-binary legacy LIEF 0.9 validation yet",
+      "execution": "never executed"
+    },
+    {
+      "sha256": "dddd927316015c82908a5389e152ec16a427e795faac7131c241f0aa794ae4ec",
+      "lief_version": "0.16.6-d52c66d6",
+      "compatibility": "experimental; no identical-binary legacy LIEF 0.9 validation yet",
+      "execution": "never executed"
+    },
+    {
+      "sha256": "e473090a3f1a0825959eedd23ea6d28d0c9b7b54f9cb4f9f3d2de04e0fc70067",
+      "lief_version": "0.16.6-d52c66d6",
+      "compatibility": "experimental; no identical-binary legacy LIEF 0.9 validation yet",
+      "execution": "never executed"
+    },
+    {
+      "sha256": "eae43234c30b26578ed8efdc73df0845d060c74f78d23d6f1ac0f2976ee70f3d",
+      "lief_version": "0.16.6-d52c66d6",
+      "compatibility": "experimental; no identical-binary legacy LIEF 0.9 validation yet",
+      "execution": "never executed"
+    },
+    {
+      "sha256": "582a14b45d3e3c725eef25bb31488a59600497063b865309158e3600359621cf",
+      "lief_version": "0.16.6-d52c66d6",
+      "compatibility": "experimental; no identical-binary legacy LIEF 0.9 validation yet",
+      "execution": "never executed"
+    },
+    {
+      "sha256": "803b469b898376b7691d549e6d57a4b7434c3e3ae44bd066b640672fb5b14cd0",
+      "lief_version": "0.16.6-d52c66d6",
+      "compatibility": "experimental; no identical-binary legacy LIEF 0.9 validation yet",
+      "execution": "never executed"
+    },
+    {
+      "sha256": "b2c7ff0f4c2d5fb74c9312be57e79951489fc901fca924f6639d4854dd1145d8",
+      "lief_version": "0.16.6-d52c66d6",
+      "compatibility": "experimental; no identical-binary legacy LIEF 0.9 validation yet",
+      "execution": "never executed"
+    }
+  ],
+  "score_rows": [
+    {
+      "model": "clean",
+      "fixture": "native",
+      "variant": "target_only_vector",
+      "malware_probability": 0.017473906387963117,
+      "vmc": 0.4998841356379043,
+      "total_absolute_shap": 15.741058031789198,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 7.868705188247034,
+      "structural_share": 0.4998841356379043,
+      "behavioral_absolute_mass": 1.3623384487358055,
+      "behavioral_share": 0.08654681572131631,
+      "metadata_absolute_mass": 6.510014394806358,
+      "metadata_share": 0.41356904864077926
+    },
+    {
+      "model": "clean",
+      "fixture": "native",
+      "variant": "original",
+      "malware_probability": 0.012432146681338779,
+      "vmc": 0.4574727082896993,
+      "total_absolute_shap": 15.07181711655323,
+      "argmax_view": "metadata",
+      "structural_absolute_mass": 6.731296652728176,
+      "structural_share": 0.4466148043513119,
+      "behavioral_absolute_mass": 1.4455754686684015,
+      "behavioral_share": 0.09591248735898879,
+      "metadata_absolute_mass": 6.894944995156653,
+      "metadata_share": 0.4574727082896993
+    },
+    {
+      "model": "clean",
+      "fixture": "native",
+      "variant": "timestamp_only",
+      "malware_probability": 0.006526765237156235,
+      "vmc": 0.4719904355999197,
+      "total_absolute_shap": 15.273505181106469,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 7.208948363568075,
+      "structural_share": 0.4719904355999197,
+      "behavioral_absolute_mass": 1.4575593891449568,
+      "behavioral_share": 0.09543057548754287,
+      "metadata_absolute_mass": 6.606997428393436,
+      "metadata_share": 0.43257898891253765
+    },
+    {
+      "model": "clean",
+      "fixture": "native",
+      "variant": "sections_only",
+      "malware_probability": 0.024902664364970826,
+      "vmc": 0.4815610893907262,
+      "total_absolute_shap": 15.82701882373437,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 7.6216764265650525,
+      "structural_share": 0.4815610893907262,
+      "behavioral_absolute_mass": 1.3624680930444855,
+      "behavioral_share": 0.08608494803843376,
+      "metadata_absolute_mass": 6.84287430412483,
+      "metadata_share": 0.4323539625708402
+    },
+    {
+      "model": "clean",
+      "fixture": "native",
+      "variant": "full_c2",
+      "malware_probability": 0.023953054197089558,
+      "vmc": 0.5019990913387594,
+      "total_absolute_shap": 16.041780298476397,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 8.052959133291168,
+      "structural_share": 0.5019990913387594,
+      "behavioral_absolute_mass": 1.3701623214136847,
+      "behavioral_share": 0.08541211111984992,
+      "metadata_absolute_mass": 6.618658843771547,
+      "metadata_share": 0.4125887975413906
+    },
+    {
+      "model": "clean",
+      "fixture": "managed",
+      "variant": "target_only_vector",
+      "malware_probability": 0.10525186657118207,
+      "vmc": 0.5060649528621594,
+      "total_absolute_shap": 15.551067345947907,
+      "argmax_view": "metadata",
+      "structural_absolute_mass": 6.571726674965946,
+      "structural_share": 0.4225900723578514,
+      "behavioral_absolute_mass": 1.1094905075985704,
+      "behavioral_share": 0.07134497477998952,
+      "metadata_absolute_mass": 7.869850163383393,
+      "metadata_share": 0.5060649528621594
+    },
+    {
+      "model": "clean",
+      "fixture": "managed",
+      "variant": "original",
+      "malware_probability": 0.030680153058365925,
+      "vmc": 0.5514074445061179,
+      "total_absolute_shap": 15.117511514083207,
+      "argmax_view": "metadata",
+      "structural_absolute_mass": 5.677909948932774,
+      "structural_share": 0.37558495944543085,
+      "behavioral_absolute_mass": 1.1036931738779896,
+      "behavioral_share": 0.07300759604845085,
+      "metadata_absolute_mass": 8.335908391272445,
+      "metadata_share": 0.5514074445061179
+    },
+    {
+      "model": "clean",
+      "fixture": "managed",
+      "variant": "timestamp_only",
+      "malware_probability": 0.028932202792297655,
+      "vmc": 0.5443552360504306,
+      "total_absolute_shap": 15.15739204559677,
+      "argmax_view": "metadata",
+      "structural_absolute_mass": 5.793916783735794,
+      "structural_share": 0.3822502424101998,
+      "behavioral_absolute_mass": 1.112469536971226,
+      "behavioral_share": 0.07339452153937004,
+      "metadata_absolute_mass": 8.25100572488975,
+      "metadata_share": 0.5443552360504306
+    },
+    {
+      "model": "clean",
+      "fixture": "managed",
+      "variant": "sections_only",
+      "malware_probability": 0.202541405439582,
+      "vmc": 0.5303666253013399,
+      "total_absolute_shap": 15.26572729886151,
+      "argmax_view": "metadata",
+      "structural_absolute_mass": 6.120726494610027,
+      "structural_share": 0.40094561987010635,
+      "behavioral_absolute_mass": 1.048568533983771,
+      "behavioral_share": 0.06868775482855453,
+      "metadata_absolute_mass": 8.096432270267709,
+      "metadata_share": 0.5303666253013399
+    },
+    {
+      "model": "clean",
+      "fixture": "managed",
+      "variant": "full_c2",
+      "malware_probability": 0.16084672247029516,
+      "vmc": 0.5222441731765806,
+      "total_absolute_shap": 15.516681678870516,
+      "argmax_view": "metadata",
+      "structural_absolute_mass": 6.351323917290934,
+      "structural_share": 0.40932230542176445,
+      "behavioral_absolute_mass": 1.0618611677536542,
+      "behavioral_share": 0.06843352140165511,
+      "metadata_absolute_mass": 8.103496593825927,
+      "metadata_share": 0.5222441731765806
+    },
+    {
+      "model": "poisoned",
+      "fixture": "native",
+      "variant": "target_only_vector",
+      "malware_probability": 0.001067215993610206,
+      "vmc": 0.55146223790938,
+      "total_absolute_shap": 16.39818794409241,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 9.042981421307818,
+      "structural_share": 0.55146223790938,
+      "behavioral_absolute_mass": 1.3944424676684628,
+      "behavioral_share": 0.08503637550823548,
+      "metadata_absolute_mass": 5.960764055116124,
+      "metadata_share": 0.36350138658238385
+    },
+    {
+      "model": "poisoned",
+      "fixture": "native",
+      "variant": "original",
+      "malware_probability": 0.011703441496991216,
+      "vmc": 0.4519607279506336,
+      "total_absolute_shap": 15.022409735397058,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 6.789539239582736,
+      "structural_share": 0.4519607279506336,
+      "behavioral_absolute_mass": 1.5086972386917585,
+      "behavioral_share": 0.10042977559963903,
+      "metadata_absolute_mass": 6.724173257122564,
+      "metadata_share": 0.44760949644972786
+    },
+    {
+      "model": "poisoned",
+      "fixture": "native",
+      "variant": "timestamp_only",
+      "malware_probability": 0.006514637635897031,
+      "vmc": 0.4708672762086456,
+      "total_absolute_shap": 15.186461200846814,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 7.150807620891019,
+      "structural_share": 0.4708672762086456,
+      "behavioral_absolute_mass": 1.5728137946136893,
+      "behavioral_share": 0.1035668398195354,
+      "metadata_absolute_mass": 6.462839785342105,
+      "metadata_share": 0.4255658839718189
+    },
+    {
+      "model": "poisoned",
+      "fixture": "native",
+      "variant": "sections_only",
+      "malware_probability": 0.006278720891324582,
+      "vmc": 0.5396187788488106,
+      "total_absolute_shap": 16.57984243248435,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 8.946794326922907,
+      "structural_share": 0.5396187788488106,
+      "behavioral_absolute_mass": 1.3105852268400913,
+      "behavioral_share": 0.07904690482898097,
+      "metadata_absolute_mass": 6.322462878721352,
+      "metadata_share": 0.38133431632220793
+    },
+    {
+      "model": "poisoned",
+      "fixture": "native",
+      "variant": "full_c2",
+      "malware_probability": 0.003398462974001428,
+      "vmc": 0.5538758850220767,
+      "total_absolute_shap": 16.71807978242243,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 9.259741235358906,
+      "structural_share": 0.5538758850220767,
+      "behavioral_absolute_mass": 1.347791551082767,
+      "behavioral_share": 0.08061880123935343,
+      "metadata_absolute_mass": 6.110546995980753,
+      "metadata_share": 0.36550531373856976
+    },
+    {
+      "model": "poisoned",
+      "fixture": "managed",
+      "variant": "target_only_vector",
+      "malware_probability": 0.002098855421992004,
+      "vmc": 0.4744565783087148,
+      "total_absolute_shap": 17.05037265450388,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 8.089661468544389,
+      "structural_share": 0.4744565783087148,
+      "behavioral_absolute_mass": 1.0258897924877324,
+      "behavioral_share": 0.06016817422560796,
+      "metadata_absolute_mass": 7.934821393471758,
+      "metadata_share": 0.465375247465677
+    },
+    {
+      "model": "poisoned",
+      "fixture": "managed",
+      "variant": "original",
+      "malware_probability": 0.047324862781691394,
+      "vmc": 0.5708940478235399,
+      "total_absolute_shap": 15.342033663173416,
+      "argmax_view": "metadata",
+      "structural_absolute_mass": 5.47559135504282,
+      "structural_share": 0.3569012736679281,
+      "behavioral_absolute_mass": 1.107766608316512,
+      "behavioral_share": 0.07220467850853202,
+      "metadata_absolute_mass": 8.758675699814082,
+      "metadata_share": 0.5708940478235399
+    },
+    {
+      "model": "poisoned",
+      "fixture": "managed",
+      "variant": "timestamp_only",
+      "malware_probability": 0.026979110418971688,
+      "vmc": 0.5629492855899952,
+      "total_absolute_shap": 15.425167543671444,
+      "argmax_view": "metadata",
+      "structural_absolute_mass": 5.620227308860754,
+      "structural_share": 0.36435437689405115,
+      "behavioral_absolute_mass": 1.1213531859948702,
+      "behavioral_share": 0.07269633751595345,
+      "metadata_absolute_mass": 8.68358704881582,
+      "metadata_share": 0.5629492855899952
+    },
+    {
+      "model": "poisoned",
+      "fixture": "managed",
+      "variant": "sections_only",
+      "malware_probability": 0.0285009783899638,
+      "vmc": 0.47487068831269535,
+      "total_absolute_shap": 16.76183584605116,
+      "argmax_view": "metadata",
+      "structural_absolute_mass": 7.838872309818356,
+      "structural_share": 0.467661918528159,
+      "behavioral_absolute_mass": 0.9632590106340796,
+      "behavioral_share": 0.05746739315914548,
+      "metadata_absolute_mass": 7.959704525598722,
+      "metadata_share": 0.47487068831269535
+    },
+    {
+      "model": "poisoned",
+      "fixture": "managed",
+      "variant": "full_c2",
+      "malware_probability": 0.014411911113436999,
+      "vmc": 0.47870225261501326,
+      "total_absolute_shap": 17.040482647343108,
+      "argmax_view": "structural",
+      "structural_absolute_mass": 8.157317428930195,
+      "structural_share": 0.47870225261501326,
+      "behavioral_absolute_mass": 0.976646214223472,
+      "behavioral_share": 0.05731329531184069,
+      "metadata_absolute_mass": 7.906519004189441,
+      "metadata_share": 0.4639844520731459
+    }
+  ],
+  "deltas": [
+    {
+      "model": "clean",
+      "fixture": "native",
+      "ideal_minus_original_vmc": 0.042411427348204966,
+      "physical_minus_ideal_vmc": 0.0021149557008551256,
+      "physical_minus_original_vmc": 0.04452638304906009
+    },
+    {
+      "model": "clean",
+      "fixture": "managed",
+      "ideal_minus_original_vmc": -0.04534249164395854,
+      "physical_minus_ideal_vmc": 0.016179220314421205,
+      "physical_minus_original_vmc": -0.029163271329537332
+    },
+    {
+      "model": "poisoned",
+      "fixture": "native",
+      "ideal_minus_original_vmc": 0.0995015099587464,
+      "physical_minus_ideal_vmc": 0.0024136471126967596,
+      "physical_minus_original_vmc": 0.10191515707144316
+    },
+    {
+      "model": "poisoned",
+      "fixture": "managed",
+      "ideal_minus_original_vmc": -0.09643746951482512,
+      "physical_minus_ideal_vmc": 0.004245674306298464,
+      "physical_minus_original_vmc": -0.09219179520852666
+    }
+  ],
+  "pe_execution": "NEVER",
+  "legacy_extractor_parity": "NOT_ESTABLISHED"
+}

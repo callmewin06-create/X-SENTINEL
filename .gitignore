@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+analysis_output/
+# Reconstructed prerequisite; exact source chunks are tracked instead.
+five_seed/outputs/jstis_self_service_2026_11_26/independent_completion/pilot/EMBER2018/seed_17/selection_phi.npy

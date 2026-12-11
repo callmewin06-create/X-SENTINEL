@@ -4,7 +4,7 @@
   "schema": "ember-v2-2381-views-v2",
   "protocol_sha256": "5adf0a0b20459a47318f1fdc32dcb4b9227a8594f3120443afaa7aa63fe27ab3",
   "execution_sha256": "29a7ebae767009b1f88ed546c9c40e85a0cbb9dda1fc18406fbb56a409893373",
-  "roles_directory": "D:\\.f tư bản ko cho t ngủ\\IAM302t\\Project\\data\\primary\\EMBER2018\\protocol_v2",
+  "roles_directory": "historical/data/primary/EMBER2018/protocol_v2",
   "roles_manifest_sha256": "a8e860507b6a8af06c5b4b8d84c45cd34ce20af97005b8d8af59aca9d3438cd6",
   "source_hashes": {
     "primary_workflow.py": "53181792943ba3bbb21b1a24b29d44b20de28cd9ba90d5e50c659ffde6a29e47",

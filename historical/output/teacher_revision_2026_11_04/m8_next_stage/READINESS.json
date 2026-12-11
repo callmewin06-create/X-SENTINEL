@@ -1,0 +1,14 @@
+{
+  "scope": "Model identities derived from the original pre-analysis receipt; no new readiness assessment",
+  "source_receipt_sha256": "050804e78db0548ddda5e7fe20d5551bb5670974b614656918f7488f3ab64215",
+  "model_artifacts": [
+    {
+      "role": "clean",
+      "sha256": "2b8fe1df2f244fe5d1a07ddd6e3b3f78af189e8e6c5de6fe3f3cf9d24839c4b5"
+    },
+    {
+      "role": "poisoned",
+      "sha256": "f1cc8645dc19e2379c81258d9b33a9d930fa64281728878abe9f8d10c8e30014"
+    }
+  ]
+}

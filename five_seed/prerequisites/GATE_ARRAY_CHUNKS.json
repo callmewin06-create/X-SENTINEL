@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "destination": "outputs/jstis_self_service_2026_11_26/independent_completion/pilot/EMBER2018/seed_17/selection_phi.npy",
+      "sha256": "f019874e6e5c671cc2003ebeb65e45c23f064a87b1102905433368c203ee79fb",
+      "bytes": 190480128,
+      "parts": [
+        {
+          "path": "prerequisites/pilot_selection_phi/part-001.bin",
+          "sha256": "77cc444d2c2ede897ad5945b5d3e25c6db9eafb4ed5b786a636fe5d1b8e0e50d",
+          "bytes": 67108864
+        },
+        {
+          "path": "prerequisites/pilot_selection_phi/part-002.bin",
+          "sha256": "cf3a22c2a6717e0218887663768e6334d985fd97b4da1c7f00e6a1378d45d4b3",
+          "bytes": 67108864
+        },
+        {
+          "path": "prerequisites/pilot_selection_phi/part-003.bin",
+          "sha256": "350e64b0704b6c981d6f39dab89ae28d9f7133f793ebfa66105dbc2a6372dc07",
+          "bytes": 56262400
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,12 @@ version = "0.1.0"
 description = "Research implementation for attribution-concentration experiments"
 requires-python = ">=3.11,<3.13"
 
+[project.scripts]
+xsentinel = "xsentinel.cli:main"
+
+[project.optional-dependencies]
+binary-v3 = ["pefile==2024.8.26", "signify==0.7.1", "oscrypto @ https://github.com/wbond/oscrypto/archive/d5f3437ed24257895ae1edd9e503cfb352e635a8.zip#sha256=6f54c4261ab6d56c9fe96b01c92abf99b06feb8836208c7e3fed894702d34b59 ; sys_platform == 'linux'"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

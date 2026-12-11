@@ -1,0 +1,144 @@
+{
+  "scope": "Anonymity/path-only publication derivatives; original experimental observations and model/fixture identities preserved",
+  "changes": [
+    {
+      "path": "historical/output/teacher_revision_2026_11_03/M8_C2_FIXTURE_PROBE/c2_wine_results/execution.json",
+      "original_sha256": "c713fb8fda848a66319fef5b54104e19ff34804ffeb198d4157af6277c4d0bdd",
+      "published_sha256": "f8fb7b79b3aff101a68b36108b6c39ecc9a7721904232dd37da85a7cddedaa15",
+      "change": "Private home-directory prefix in command strings replaced with dot; runtime observations unchanged"
+    },
+    {
+      "path": "historical/output/teacher_revision_2026_11_03/M8_C2_FIXTURE_PROBE/c2_mono_results/execution.json",
+      "original_sha256": "ec199a75b9598b9736e764f2bd85472a58957d313bd354570ac6ec6d3dbb5f4b",
+      "published_sha256": "8b9a1352590c4c46fc95c6c5e19e76be9bffed565a998aed5a35bfc8562add09",
+      "change": "Private home-directory prefix in command strings replaced with dot; runtime observations unchanged"
+    },
+    {
+      "path": "historical/output/teacher_revision_2026_11_03/M8_C2_FIXTURE_PROBE/target_verification.json",
+      "original_sha256": "d372d12fe17a6e012f72e17040687b59ef05d6b4dbab5d3c107605474b82deeb",
+      "published_sha256": "df768227e31c6b61d4d57a7d43e7b6b83c9b39afa63e8e07d413b46d7077e39f",
+      "change": "Absolute input paths made relative; measurements and original audit-manifest binding unchanged"
+    },
+    {
+      "path": "historical/output/teacher_revision_2026_11_03/M8_C2_FIXTURE_PROBE/sources/native_benign_fixture.c",
+      "original_sha256": "d4ad5528d841c72c2d902d11fdf6fd8f1d98ce6de2fba481d92689d8e4b8e6ef",
+      "published_sha256": "fde4222d593c93f859a819da02bf9073e8a692efe916cc182d719508052e0627",
+      "change": "Author/student-identifier comment removed; executable source statements unchanged"
+    },
+    {
+      "path": "historical/output/teacher_revision_2026_11_04/m8_next_stage/READINESS.json",
+      "original_sha256": "050804e78db0548ddda5e7fe20d5551bb5670974b614656918f7488f3ab64215",
+      "published_sha256": "2514f491af91cf62861e1a24c21e9503cea0993db4fd8d9bf89ec2f4ecf1bb89",
+      "change": "Retained only role/hash model inputs used by original analysis; omitted unrelated historical readiness/operator narrative"
+    },
+    {
+      "path": "historical/output/teacher_revision_2026_11_03/M8_C2_TARGET_AUDIT_MANIFEST.json",
+      "original_sha256": "67294613e43e8924efea1c88f21a5065fe74b90b3019a0a2b39c7c5f06e67384",
+      "published_sha256": "041070966705b8c0c5ec83dfcff87b9b93e49e81fa9d1045e0334b869002f8eb",
+      "change": "Only private absolute workspace path fields converted to publication-root-relative paths; scientific values and original receipt references unchanged",
+      "changed_json_pointers": [
+        "/attack_record",
+        "/pairs/0/original_path",
+        "/pairs/0/edited_path",
+        "/pairs/1/original_path",
+        "/pairs/1/edited_path",
+        "/pairs/2/original_path",
+        "/pairs/2/edited_path",
+        "/pairs/3/original_path",
+        "/pairs/3/edited_path",
+        "/pairs/4/original_path",
+        "/pairs/4/edited_path",
+        "/pairs/5/original_path",
+        "/pairs/5/edited_path",
+        "/pairs/6/original_path",
+        "/pairs/6/edited_path",
+        "/pairs/7/original_path",
+        "/pairs/7/edited_path"
+      ],
+      "path_base": "publication_root",
+      "scientific_content_sha256": "5896ecd83d6bfad4044414f9af55b8cc3fc014b5c3b32446cb5d922fed47b7de"
+    },
+    {
+      "path": "historical/outputs/primary/EMBER2018/protocol_v2/run.lock.json",
+      "original_sha256": "1be4f536d24aa3f307dfa6758b6f81138887b067200d59cd11f1c24d09a79b1d",
+      "published_sha256": "722e396139312c92d00fa0067f2fd290cd68ad5ceb5f19d57dbe215836d0ab68",
+      "change": "Only private absolute workspace path fields converted to publication-root-relative paths; scientific values and original receipt references unchanged",
+      "changed_json_pointers": [
+        "/roles_directory"
+      ],
+      "path_base": "publication_root",
+      "scientific_content_sha256": "c1d7a5b1f2f61b775e8d15c53870ee0e1a29489db848f25cbc8b2ab06cc33ac1"
+    },
+    {
+      "path": "historical/outputs/primary/EMBER2024/protocol_v2/run.lock.json",
+      "original_sha256": "f06666968cd7e4c16cf4c89510c380ea68500662cdbbe2083cb3ddabd5a4753b",
+      "published_sha256": "e115af68e28e012a5fc86ff483cc75aa4edd4f645cca9d67ede452fe46bf1544",
+      "change": "Only private absolute workspace path fields converted to publication-root-relative paths; scientific values and original receipt references unchanged",
+      "changed_json_pointers": [
+        "/roles_directory"
+      ],
+      "path_base": "publication_root",
+      "scientific_content_sha256": "74672e0f0fe7af85d386aea9e6ed5ac1bb9b6afbc573dab335e85a5d3f15fd26"
+    }
+  ],
+  "path_adaptation": {
+    "path": "historical/research/scripts/audit_jstis_score_tails.py",
+    "old_sha256": "e1dee3ae63ec32ab797d25283a79ad6a232320f2a7b06c65b19ad3303c48204d",
+    "new_sha256": "2ed46e8f1f6a81d67b0140f568c13eb5230961953375256f6e0fdf288eee2f94",
+    "scientific_calculation_body_ast_unchanged": true,
+    "syntax_and_help": "PASS"
+  },
+  "original_bindings": [
+    {
+      "receipt_path": "historical/output/teacher_revision_2026_11_03/M8_C2_FIXTURE_PROBE/target_verification.json",
+      "receipt_json_pointer": "/manifest_sha256",
+      "original_target_path": "historical/output/teacher_revision_2026_11_03/M8_C2_TARGET_AUDIT_MANIFEST.json",
+      "original_sha256": "67294613e43e8924efea1c88f21a5065fe74b90b3019a0a2b39c7c5f06e67384",
+      "published_target_path": "historical/output/teacher_revision_2026_11_03/M8_C2_TARGET_AUDIT_MANIFEST.json",
+      "published_sha256": "041070966705b8c0c5ec83dfcff87b9b93e49e81fa9d1045e0334b869002f8eb",
+      "status": "publication_derivative_not_original_bytes"
+    },
+    {
+      "receipt_path": "historical/outputs/primary/EMBER2018/protocol_v2/run_manifest.json",
+      "receipt_json_pointer": "/lock_sha256",
+      "original_target_path": "historical/outputs/primary/EMBER2018/protocol_v2/run.lock.json",
+      "original_sha256": "1be4f536d24aa3f307dfa6758b6f81138887b067200d59cd11f1c24d09a79b1d",
+      "published_target_path": "historical/outputs/primary/EMBER2018/protocol_v2/run.lock.json",
+      "published_sha256": "722e396139312c92d00fa0067f2fd290cd68ad5ceb5f19d57dbe215836d0ab68",
+      "status": "publication_derivative_not_original_bytes"
+    },
+    {
+      "receipt_path": "historical/outputs/primary/EMBER2024/protocol_v2/run_manifest.json",
+      "receipt_json_pointer": "/lock_sha256",
+      "original_target_path": "historical/outputs/primary/EMBER2024/protocol_v2/run.lock.json",
+      "original_sha256": "f06666968cd7e4c16cf4c89510c380ea68500662cdbbe2083cb3ddabd5a4753b",
+      "published_target_path": "historical/outputs/primary/EMBER2024/protocol_v2/run.lock.json",
+      "published_sha256": "e115af68e28e012a5fc86ff483cc75aa4edd4f645cca9d67ede452fe46bf1544",
+      "status": "publication_derivative_not_original_bytes"
+    }
+  ],
+  "binding_policy": "Original receipt fields identify original bytes. Public derivative validation verifies a declared original-to-published relation and is never a direct original-byte validation or resume authorization.",
+  "source_path_adaptations": [
+    {
+      "path": "five_seed/research/src/xsentinel/cli.py",
+      "original_sha256": "af800e0fb547fb3e7d270c41bbc8096f2405db621bb55c0bf20de98da4439059",
+      "published_sha256": "b1eac5e621fdae2f8fb6c58ac581a45a38880bb43227f3bfbc5af1c5f76f9fee",
+      "change": "Configuration default / fixture input path resolution and preflight-only interface; original scientific calculation body preserved",
+      "calculation_body_ast_unchanged": true
+    },
+    {
+      "path": "historical/research/src/xsentinel/cli.py",
+      "original_sha256": "af800e0fb547fb3e7d270c41bbc8096f2405db621bb55c0bf20de98da4439059",
+      "published_sha256": "b1eac5e621fdae2f8fb6c58ac581a45a38880bb43227f3bfbc5af1c5f76f9fee",
+      "change": "Configuration default / fixture input path resolution and preflight-only interface; original scientific calculation body preserved",
+      "calculation_body_ast_unchanged": true
+    },
+    {
+      "path": "five_seed/research/scripts/probe_benign_extractor_parity.py",
+      "original_sha256": "49f4cade2d564bc019176e2b3c8cb28f37bdd769b4b6cfa80ea8270f68f22f0c",
+      "published_sha256": "b239261e9c9813089dda8203533e84a08cbd09adbfca2a397811f273c2c6668b",
+      "change": "Configuration default / fixture input path resolution and preflight-only interface; original scientific calculation body preserved",
+      "calculation_body_ast_unchanged": true
+    }
+  ]
+}

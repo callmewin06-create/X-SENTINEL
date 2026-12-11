@@ -5,12 +5,16 @@ from pathlib import Path
 import sys
 import numpy as np
 
-ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/'src'))
+SOURCE=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(SOURCE/'src'))
 from xsentinel.utils import read_json,write_json,sha256
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--output',required=True); a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--artifact-root',type=Path,default=SOURCE.parent,
+                   help='Root containing outputs/; defaults to the historical artifact directory')
+    p.add_argument('--output',required=True); a=p.parse_args()
+    ROOT=a.artifact_root.resolve()
     out=Path(a.output)
     if out.exists() and any(out.iterdir()): raise FileExistsError('Fresh output required')
     out.mkdir(parents=True,exist_ok=True); rows=[]; inputs={}; fpr=[]

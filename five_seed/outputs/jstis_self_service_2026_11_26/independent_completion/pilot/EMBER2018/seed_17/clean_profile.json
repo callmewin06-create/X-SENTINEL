@@ -1,0 +1,21 @@
+{
+  "elapsed_including_resume_seconds": 123.7327951999614,
+  "before": {
+    "total": 16438382592,
+    "available": 6398775296
+  },
+  "after": {
+    "total": 16438382592,
+    "available": 4322746368
+  },
+  "rows": 200000,
+  "rounds": 500,
+  "model_sha256": "1479226500cd3ba55ac0936e4770c09229b43f01d8c2a2f43ced2d44ead46644",
+  "process_memory": {
+    "worker_pid": 6016,
+    "peak_working_set_bytes": 3929411584,
+    "peak_commit_bytes": 3128123392
+  },
+  "fit_elapsed_seconds": 123.72812670003623,
+  "status": "CLEAN_FIT_COMPLETE_ONLY"
+}
