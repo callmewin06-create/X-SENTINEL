@@ -1,32 +1,65 @@
-# Attribution Concentration Fails Under Adaptive Poisoning: Anonymous Artifact
+# Attribution-concentration evaluation: paper artifact
 
-Companion reproducibility package for **"Attribution Concentration Fails Under Adaptive Poisoning: An Evaluation on LightGBM PE Classifiers"** (submitted to JSTIS under double-blind review).
+This release accompanies the single-file manuscript in `paper/X_SENTINEL_paper.docx`
+and its PDF export. It contains existing source snapshots and saved experimental
+evidence, not new experiments. Read `PAPER_ARTIFACT_MAP.json` for the table/figure mapping.
 
-## Repository Layout
+## Primary five-seed study
 
-- `src/xsentinel/`: Core scientific implementation (schema-versioned PE views V2/V3, exact TreeSHAP component extraction, VMC/TADR/BGS/BPG calibration, selectors, baselines, and training-time filter utilities).
-- `scripts/exp1_pe_trigger_audit.py`: Automated PE/COFF header bounds, Windows >96-section loader cap, hash/histogram invertibility, and coupled layout audit across all 102 persisted trigger specifications (`63/102` realizability barriers; `18/102` hard PE violations).
-- `scripts/exp2_training_sanitization_baselines.py`: Training-time sanitization benchmark (`54` retrained LightGBM models across 3 seeds × 2 attacks × 9 configurations: Spectral Signatures on SHAP-All/SHAP-Top32/Sparse Leaf-Index, Activation Clustering on SHAP & Leaf-Index, IF-Top32-SHAP, and Random-5% control) on BODMAS-50K.
-- `scripts/exp3_bodmas_adaptive_reduced.py`: Direct `Reduced`-aware adaptive poisoning evaluation (`Static-10`, `ASR-only`, `VMC-aware`, `Reduced-aware`) under a strictly disjoint 7-role split on BODMAS-50K (`50K/10K/10K/10K/500/2K/20K`).
-- `scripts/exp4_regen_figures.py`: Reproduction script for publication figures (`fig1_recall_vs_asr`, `fig2_clean_data_budgets`, `fig3_adaptive_and_sanitization`).
-- `results/`: Verified experimental CSV/JSON tables, 300 DPI PNG and vector PDF figures, and `SHA256SUMS.txt`.
-- `SUPPLEMENTARY_MATERIAL.md`: Full legacy cohort tables (`Tables S-I` to `S-III`) and complete Exp 1–3 supplementary tables (`Tables S-IV` to `S-VI`) relocated from the compact main paper.
+`five_seed/` preserves the audited `FINAL_SAVED_EVIDENCE` reproduction package:
+two datasets, seeds 17/29/43/59/71, three search objectives plus the static control,
+40 unfiltered endpoints, six sanitization adaptations, 120 filter configurations,
+160 saved-score variants and 960 detector metric rows. The source contains the
+Reduced oracle, attack search, training filters, evaluator and verification scripts.
 
-## Dataset Scope & Integrity Check
+Verify package hashes without executing models:
 
-- **PE/COFF Audit (`Exp 1`):** Operates on the persisted EMBER2018/EMBER2024 trigger specifications (`54` frozen + `36` fresh static + `12` fresh adaptive).
-- **Retraining & Sanitization (`Exp 2`, `Exp 3`):** Executed under strictly disjoint splits on **BODMAS-50K** using the identical 2,381-feature EMBER V2 schema (`data/public/bodmas/bodmas.npz`; raw dataset files are excluded due to size and third-party distribution terms).
-- **Checksum Verification:**
-  ```bash
-  cd results && sha256sum -c SHA256SUMS.txt
-  ```
-
-## Reproducing Experiments
-
-Set `PYTHONPATH=src` and optionally `XSENTINEL_ROOT=/path/to/data_and_triggers_root`:
-```bash
-PYTHONPATH=src python3 scripts/exp1_pe_trigger_audit.py
-PYTHONPATH=src python3 scripts/exp3_bodmas_adaptive_reduced.py
-PYTHONPATH=src python3 scripts/exp2_training_sanitization_baselines.py
-PYTHONPATH=src python3 scripts/exp4_regen_figures.py
+```powershell
+py -3.12 five_seed/research/scripts/verify_independent_package.py --root five_seed
 ```
+
+After obtaining the scientific dependencies recorded in `five_seed/research/requirements-lock.txt`,
+verify saved counts, thresholds, pointwise confidence intervals, removal masks,
+summary arithmetic and common-success comparisons:
+
+```powershell
+py -3.12 five_seed/research/scripts/verify_independent_package.py --root five_seed --scores
+```
+
+These verification commands use saved arrays; they do not retrain models or execute
+PE files. Original Windows orchestration is not claimed to be Linux-validated.
+The package's README describes dependencies and optional expensive reruns separately.
+
+## Historical context
+
+`historical/` contains frozen benchmark records, the fresh three-seed summaries and
+saved scores, and retained code for the historical protocols. Historical and new
+studies use different access models and share some source pools. Do not pool them
+as independent replications. The additional EMBER2024-only seeds from the older
+spread experiment are not the five-seed direct-oracle study.
+
+## Scope and external prerequisites
+
+The release supports checking saved evidence and inspecting implementation.
+Raw source datasets, full Fit feature arrays and model weights are external
+prerequisites for training/prediction reruns. `five_seed/EXTERNAL_ARTIFACTS.json`
+records expected hashes for explicit omissions. Hash/score checks do not establish
+a clean-install independent training rerun, malware functionality or population FPR.
+Attacker-owned benign surrogate feedback has not been evaluated.
+
+The paper is one self-contained manuscript; this repository guide is not a separate
+paper appendix. Original scientific receipts are preserved byte-for-byte. The
+five corrected Table III entries are recorded in `paper/CORRECTIONS.json`.
+
+## Anonymity substitutions
+
+`PUBLICATION_SANITIZATION.json` records presentation-only contact-link and
+authoring-helper machine-path substitutions. Scientific computation sources and
+original experimental receipts are unchanged. Original launch-snapshot hashes
+remain historical records; updated publication hashes cover the substituted files.
+
+## Paper-table verification
+
+Run `python verify_paper_table.py` from this directory to check all ten Table III
+rows against the saved fixed-threshold CSV, including VMC. This uses only
+Python standard-library arithmetic and reads the manuscript XML; no models run.

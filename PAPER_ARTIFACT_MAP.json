@@ -1,0 +1,12 @@
+{
+  "Table I-II": "paper methods; implementation in five_seed/research/src/xsentinel",
+  "Table III": "historical/analysis/fixed_threshold_per_run.csv (includes VMC); historical/frozen_table_source.csv; historical/outputs/primary/{dataset}/protocol_v2/results.json; confirmed cohorts at original Calibration thresholds",
+  "Table IV-V": "five_seed/audited_export/per_seed.csv and summary.csv; unfiltered attack endpoints",
+  "Table VI-VII": "five_seed/audited_export/per_seed.csv and summary.csv; static/reduced_oracle endpoints and seven filter states",
+  "Table VIII": "five_seed/audited_export/common_success.csv",
+  "Figure 1": "historical frozen configuration records",
+  "Figure 2": "five_seed/audited_export/per_seed.csv; classifier ASR by filter and seed",
+  "Historical Context": "historical/outputs/jstis_revision_2026_11_09/followup/summary",
+  "Post-training evasion": "historical/outputs/teacher_revision_2026_10_27/adaptive_multiview",
+  "Direct-oracle pointwise intervals": "five_seed saved RESULTS.json and scores.npz; paper includes ten selected unfiltered endpoints"
+}

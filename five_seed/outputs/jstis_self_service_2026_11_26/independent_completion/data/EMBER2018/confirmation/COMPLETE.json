@@ -1,0 +1,15 @@
+{
+  "status": "MATERIALIZED",
+  "roles": [
+    "confirmation"
+  ],
+  "schema": "ember-v2-2381-views-v2",
+  "allocation_sha256": "2debe33281117a96557e08ccd10c3b97eb82628cbd8b4a157af58465495abe46",
+  "files": {
+    "confirmation.ids.npy": "4f7aa337896d7cc856044081ed28c0d3a8309a3cf80355f53e0b89e3e47be60b",
+    "confirmation.X.npy": "3734c17c6a9d396d9ffc410f5a03ec43e95b616a8de2b5eb1ad735606c651670",
+    "confirmation.y.npy": "15f039a79c3792e7f2c17357af72389ada183afea758d42667cc8e471ba2f88b"
+  },
+  "code_sha256": "82ac4e88d9710de6f36d50285adc65c504b24870bdbecee9b53028671d754d38",
+  "source_snapshot_sha256": "82ac4e88d9710de6f36d50285adc65c504b24870bdbecee9b53028671d754d38"
+}

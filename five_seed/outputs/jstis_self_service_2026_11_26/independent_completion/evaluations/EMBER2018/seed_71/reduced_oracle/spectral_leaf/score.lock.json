@@ -1,0 +1,14 @@
+{
+  "protocol": "fa17d0a3cfd0937dad9292de97e34dd49042d6f836ba28e3094022fef3d16e6b",
+  "endpoint": {
+    "cell": "EMBER2018/seed_71",
+    "dataset": "EMBER2018",
+    "seed": 71,
+    "label": "reduced_oracle",
+    "fingerprint": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3",
+    "status": "SELECTED"
+  },
+  "method": "spectral_leaf",
+  "model_sha256": "ac27e38fa667616f27e3100f5a823edfa55d71c100e51492a5aa77d75f29938e",
+  "final_receipt": "224b174dab693bbba2254c04752f7a46f3360a1d380854de2b1b1b8922a70ca0"
+}

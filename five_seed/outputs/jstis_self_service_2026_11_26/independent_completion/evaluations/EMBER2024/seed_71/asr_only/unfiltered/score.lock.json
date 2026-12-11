@@ -1,0 +1,14 @@
+{
+  "protocol": "fa17d0a3cfd0937dad9292de97e34dd49042d6f836ba28e3094022fef3d16e6b",
+  "endpoint": {
+    "cell": "EMBER2024/seed_71",
+    "dataset": "EMBER2024",
+    "seed": 71,
+    "label": "asr_only",
+    "fingerprint": "d9fc24bb7e3e8285e6a39aaca82e37fbe19c48f958328bf8d213f3068d26ac22",
+    "status": "SELECTED"
+  },
+  "method": "unfiltered",
+  "model_sha256": "b4d144fb6f0a7dd5d2585c40bdc509e4f3c1d03067d0975aad98b9dac5099158",
+  "final_receipt": "ff36a6c1d8917bc60491f442f99b5a49489771c90f84c60893066e0e3d9b4480"
+}

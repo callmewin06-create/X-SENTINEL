@@ -1,0 +1,14 @@
+{
+  "protocol": "fa17d0a3cfd0937dad9292de97e34dd49042d6f836ba28e3094022fef3d16e6b",
+  "endpoint": {
+    "cell": "EMBER2018/seed_71",
+    "dataset": "EMBER2018",
+    "seed": 71,
+    "label": "static",
+    "fingerprint": "8483c745888248aba7ae26bc3384c0e140b6dda8b9197ce097bb1a4918cd0428",
+    "status": "SELECTED"
+  },
+  "method": "unfiltered",
+  "model_sha256": "e7de05b76bf3d21e801f72c0548655516c2abe5c67744cdca02fa2308cad61ac",
+  "final_receipt": "224b174dab693bbba2254c04752f7a46f3360a1d380854de2b1b1b8922a70ca0"
+}

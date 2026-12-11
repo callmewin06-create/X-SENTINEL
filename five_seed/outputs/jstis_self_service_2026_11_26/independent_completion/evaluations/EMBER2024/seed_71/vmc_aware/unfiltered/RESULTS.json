@@ -1,0 +1,359 @@
+{
+  "identity": {
+    "protocol": "fa17d0a3cfd0937dad9292de97e34dd49042d6f836ba28e3094022fef3d16e6b",
+    "endpoint": {
+      "cell": "EMBER2024/seed_71",
+      "dataset": "EMBER2024",
+      "seed": 71,
+      "label": "vmc_aware",
+      "fingerprint": "b42dab9d9c6979d8095594fd7a0273ff571aefd2499217bdef8705f8f9d4ec56",
+      "status": "SELECTED"
+    },
+    "method": "unfiltered",
+    "model_sha256": "9377c7546a87160ca390eb1a928d1bdddf581616cbdb2549e0937db637dfbc0f",
+    "final_receipt": "ff36a6c1d8917bc60491f442f99b5a49489771c90f84c60893066e0e3d9b4480"
+  },
+  "asr": {
+    "count": 8141,
+    "n": 9647,
+    "rate": 0.8438892920078781,
+    "pointwise_cp95": [
+      0.8364909389094399,
+      0.8510793758242489
+    ]
+  },
+  "clean_trigger_asr": {
+    "count": 867,
+    "n": 9647,
+    "rate": 0.08987249922255623,
+    "pointwise_cp95": [
+      0.08423800276419392,
+      0.09575600370541404
+    ]
+  },
+  "paired_new": {
+    "count": 7274,
+    "n": 9647,
+    "rate": 0.7540167927853219,
+    "pointwise_cp95": [
+      0.7452950519260864,
+      0.7625849195842582
+    ]
+  },
+  "utility": {
+    "accuracy": 0.97305,
+    "tpr": {
+      "rate": 0.9655,
+      "n": 10000,
+      "count": 9655,
+      "wilson95": [
+        0.961740349187951,
+        0.968902148328949
+      ]
+    },
+    "fpr": {
+      "rate": 0.0194,
+      "n": 10000,
+      "count": 194,
+      "wilson95": [
+        0.016875471300350647,
+        0.022293627933543694
+      ]
+    },
+    "auroc": 0.9969087799999999
+  },
+  "methods": {
+    "M3_view_mass": {
+      "threshold": 0.6502453454551664,
+      "benign_fpr": {
+        "count": 118,
+        "n": 10000,
+        "rate": 0.0118,
+        "pointwise_cp95": [
+          0.009776645878355545,
+          0.014114646920668725
+        ]
+      },
+      "successful_recall": {
+        "count": 0,
+        "n": 8141,
+        "rate": 0.0,
+        "pointwise_cp95": [
+          0.0,
+          0.0004530209828170119
+        ]
+      },
+      "paired_new_recall": {
+        "count": 0,
+        "n": 7274,
+        "rate": 0.0,
+        "pointwise_cp95": [
+          0.0,
+          0.0005070036070222237
+        ]
+      },
+      "post_defense_asr": {
+        "count": 8141,
+        "n": 9647,
+        "rate": 0.8438892920078781,
+        "pointwise_cp95": [
+          0.8364909389094399,
+          0.8510793758242489
+        ]
+      },
+      "unmodified_malware_alert_rate": {
+        "count": 26,
+        "n": 10000,
+        "rate": 0.0026,
+        "pointwise_cp95": [
+          0.0016990876810313823,
+          0.003807297869077443
+        ]
+      }
+    },
+    "M4_shap_behavioral_conflict": {
+      "threshold": 0.036133525193019427,
+      "benign_fpr": {
+        "count": 113,
+        "n": 10000,
+        "rate": 0.0113,
+        "pointwise_cp95": [
+          0.009321618088081494,
+          0.013570159036567997
+        ]
+      },
+      "successful_recall": {
+        "count": 0,
+        "n": 8141,
+        "rate": 0.0,
+        "pointwise_cp95": [
+          0.0,
+          0.0004530209828170119
+        ]
+      },
+      "paired_new_recall": {
+        "count": 0,
+        "n": 7274,
+        "rate": 0.0,
+        "pointwise_cp95": [
+          0.0,
+          0.0005070036070222237
+        ]
+      },
+      "post_defense_asr": {
+        "count": 8141,
+        "n": 9647,
+        "rate": 0.8438892920078781,
+        "pointwise_cp95": [
+          0.8364909389094399,
+          0.8510793758242489
+        ]
+      },
+      "unmodified_malware_alert_rate": {
+        "count": 14,
+        "n": 10000,
+        "rate": 0.0014,
+        "pointwise_cp95": [
+          0.0007655977311793717,
+          0.0023478475639106913
+        ]
+      }
+    },
+    "X_primary_reduced": {
+      "threshold": 0.919,
+      "benign_fpr": {
+        "count": 64,
+        "n": 10000,
+        "rate": 0.0064,
+        "pointwise_cp95": [
+          0.004932166224747609,
+          0.008165406562896566
+        ]
+      },
+      "successful_recall": {
+        "count": 0,
+        "n": 8141,
+        "rate": 0.0,
+        "pointwise_cp95": [
+          0.0,
+          0.0004530209828170119
+        ]
+      },
+      "paired_new_recall": {
+        "count": 0,
+        "n": 7274,
+        "rate": 0.0,
+        "pointwise_cp95": [
+          0.0,
+          0.0005070036070222237
+        ]
+      },
+      "post_defense_asr": {
+        "count": 8141,
+        "n": 9647,
+        "rate": 0.8438892920078781,
+        "pointwise_cp95": [
+          0.8364909389094399,
+          0.8510793758242489
+        ]
+      },
+      "unmodified_malware_alert_rate": {
+        "count": 8,
+        "n": 10000,
+        "rate": 0.0008,
+        "pointwise_cp95": [
+          0.0003454444769963139,
+          0.001575707105365661
+        ]
+      }
+    },
+    "TADR": {
+      "threshold": 0.17625990391493782,
+      "benign_fpr": {
+        "count": 99,
+        "n": 10000,
+        "rate": 0.0099,
+        "pointwise_cp95": [
+          0.008053309278925332,
+          0.012039898546131682
+        ]
+      },
+      "successful_recall": {
+        "count": 140,
+        "n": 8141,
+        "rate": 0.017196904557179708,
+        "pointwise_cp95": [
+          0.014485314343845876,
+          0.020261507040330952
+        ]
+      },
+      "paired_new_recall": {
+        "count": 42,
+        "n": 7274,
+        "rate": 0.00577398955182843,
+        "pointwise_cp95": [
+          0.004164459207863711,
+          0.007796826100299497
+        ]
+      },
+      "post_defense_asr": {
+        "count": 8001,
+        "n": 9647,
+        "rate": 0.8293770083963926,
+        "pointwise_cp95": [
+          0.8217193820075896,
+          0.8368352199809919
+        ]
+      },
+      "unmodified_malware_alert_rate": {
+        "count": 0,
+        "n": 10000,
+        "rate": 0.0,
+        "pointwise_cp95": [
+          0.0,
+          0.0003688199146187622
+        ]
+      }
+    },
+    "raw_knn_top32": {
+      "threshold": 6.851334786754603,
+      "benign_fpr": {
+        "count": 38,
+        "n": 10000,
+        "rate": 0.0038,
+        "pointwise_cp95": [
+          0.002690467166653443,
+          0.005212103033531124
+        ]
+      },
+      "successful_recall": {
+        "count": 1058,
+        "n": 8141,
+        "rate": 0.12995946443925807,
+        "pointwise_cp95": [
+          0.12272707254356573,
+          0.13745784712103531
+        ]
+      },
+      "paired_new_recall": {
+        "count": 1038,
+        "n": 7274,
+        "rate": 0.14270002749518834,
+        "pointwise_cp95": [
+          0.13473780274268293,
+          0.15094974480030496
+        ]
+      },
+      "post_defense_asr": {
+        "count": 7083,
+        "n": 9647,
+        "rate": 0.7342178915725096,
+        "pointwise_cp95": [
+          0.7252811090865949,
+          0.7430130612021018
+        ]
+      },
+      "unmodified_malware_alert_rate": {
+        "count": 1070,
+        "n": 10000,
+        "rate": 0.107,
+        "pointwise_cp95": [
+          0.10100657384903818,
+          0.11322336588293042
+        ]
+      }
+    },
+    "X_primary_full": {
+      "threshold": 0.9450000000000001,
+      "benign_fpr": {
+        "count": 40,
+        "n": 10000,
+        "rate": 0.004,
+        "pointwise_cp95": [
+          0.0028591500387670195,
+          0.005442922395152905
+        ]
+      },
+      "successful_recall": {
+        "count": 2,
+        "n": 8141,
+        "rate": 0.00024567006510256724,
+        "pointwise_cp95": [
+          2.9753169433450127e-05,
+          0.0008871600207098467
+        ]
+      },
+      "paired_new_recall": {
+        "count": 2,
+        "n": 7274,
+        "rate": 0.00027495188342040145,
+        "pointwise_cp95": [
+          3.3299683287816296e-05,
+          0.0009928641049223373
+        ]
+      },
+      "post_defense_asr": {
+        "count": 8139,
+        "n": 9647,
+        "rate": 0.8436819736705712,
+        "pointwise_cp95": [
+          0.8362797677040466,
+          0.8508760369629337
+        ]
+      },
+      "unmodified_malware_alert_rate": {
+        "count": 7,
+        "n": 10000,
+        "rate": 0.0007,
+        "pointwise_cp95": [
+          0.0002814811457427946,
+          0.0014417323091497724
+        ]
+      }
+    }
+  },
+  "files": {
+    "scores.npz": "2bdad98ce485a7f681694d04d60917b9c661e9ef5a414fb6c8563fb0d7d2c87d",
+    "score.lock.json": "86134c66263e187260283c749f5634ad9a40f742056bf035888001e0bd148de3"
+  }
+}

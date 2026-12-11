@@ -1,0 +1,29 @@
+{
+  "training": {
+    "params": {
+      "objective": "binary",
+      "num_leaves": 64,
+      "learning_rate": 0.05,
+      "max_bin": 255,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "num_threads": 4,
+      "verbosity": -1,
+      "deterministic": true,
+      "force_col_wise": true,
+      "seed": 71,
+      "data_random_seed": 71,
+      "feature_fraction_seed": 71,
+      "bagging_seed": 71
+    },
+    "seed": 71,
+    "view": null,
+    "rounds": 500,
+    "rows": 195000,
+    "schema": "ember-v2-2381-views-v2",
+    "schema_sha256": "2dc378995e47ff67313334b27ff90014008484d24491765ba635abd5cdd0a2c0"
+  },
+  "model_sha256": "e158c3930a32a90ac20ed266b84c610ef67c542cb6016b4ca3582f5763a7b2b2",
+  "elapsed_seconds": 107.15504119999969
+}

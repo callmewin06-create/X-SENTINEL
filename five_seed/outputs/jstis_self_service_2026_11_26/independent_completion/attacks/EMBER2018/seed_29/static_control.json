@@ -1,0 +1,99 @@
+{
+  "trigger": {
+    "family": "supplementary_noquota",
+    "profile": "vector_stress",
+    "schema_version": "ember-v2-2381-views-v2",
+    "schema_sha256": "2dc378995e47ff67313334b27ff90014008484d24491765ba635abd5cdd0a2c0",
+    "indices": [
+      620,
+      930,
+      683,
+      2364,
+      626,
+      2355,
+      655,
+      691,
+      2359,
+      637
+    ],
+    "values": [
+      175.0,
+      7.0,
+      1.0,
+      4192.0,
+      1383220480.0,
+      1460.0,
+      1.0,
+      13.0,
+      3432.0,
+      -1.0
+    ]
+  },
+  "metadata": {
+    "selector": "count_abs_shap",
+    "selection_rows": 10000,
+    "varying_allowed_count": 2333,
+    "view_counts": {
+      "structural": 10,
+      "behavioral": 0,
+      "metadata": 0
+    },
+    "view_quota": null,
+    "trace": [
+      {
+        "index": 620,
+        "value": 175.0,
+        "objective": 0.29345265210851584
+      },
+      {
+        "index": 930,
+        "value": 7.0,
+        "objective": 0.7287014359792369
+      },
+      {
+        "index": 683,
+        "value": 1.0,
+        "objective": 0.9797488162874068
+      },
+      {
+        "index": 2364,
+        "value": 4192.0,
+        "objective": 0.32726473801756184
+      },
+      {
+        "index": 626,
+        "value": 1383220480.0,
+        "objective": 0.14007413098792487
+      },
+      {
+        "index": 2355,
+        "value": 1460.0,
+        "objective": 0.19799075031074123
+      },
+      {
+        "index": 655,
+        "value": 1.0,
+        "objective": 5.301199806884031
+      },
+      {
+        "index": 691,
+        "value": 13.0,
+        "objective": 1.1246109218972267
+      },
+      {
+        "index": 2359,
+        "value": 3432.0,
+        "objective": 0.6423802099777678
+      },
+      {
+        "index": 637,
+        "value": -1.0,
+        "objective": 3615.944100030153
+      }
+    ],
+    "source_commit": "7e3ba27fdc1db25d68ae74da334cf3bdd9eedf71",
+    "source_sha256": "5e96dbcfa856ed4e9e1fc0ef7748d9055d99b85635211847dc3f0a1eb4937b08",
+    "interpretation": "V2/V3 adaptation; PE functionality unverified"
+  },
+  "fingerprint": "d7c667072de5524cd454d720e8fa91f50c4e9425f6d07d5c6f05997a28b85a66"
+}

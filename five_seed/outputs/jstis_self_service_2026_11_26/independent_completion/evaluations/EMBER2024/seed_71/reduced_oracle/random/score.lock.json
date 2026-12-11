@@ -1,0 +1,14 @@
+{
+  "protocol": "fa17d0a3cfd0937dad9292de97e34dd49042d6f836ba28e3094022fef3d16e6b",
+  "endpoint": {
+    "cell": "EMBER2024/seed_71",
+    "dataset": "EMBER2024",
+    "seed": 71,
+    "label": "reduced_oracle",
+    "fingerprint": "9e9d1633e1ee2d3ba241601a1cc7ff4fdf98c59ce68712dd0e78390d1831cd57",
+    "status": "SELECTED"
+  },
+  "method": "random",
+  "model_sha256": "32ae273e6861e0033e3f2d66e48b2f41c5c9d6d079bbdd39eeca2040a4199fbb",
+  "final_receipt": "ff36a6c1d8917bc60491f442f99b5a49489771c90f84c60893066e0e3d9b4480"
+}

@@ -1,0 +1,56 @@
+{
+  "data_key": {
+    "identity": {
+      "protocol": "b5076a9fed2177da5e4949cdddd38d6c34dbfbf955551d0ff086ce7b683909ab",
+      "endpoint": {
+        "cell": "EMBER2024/seed_71",
+        "dataset": "EMBER2024",
+        "seed": 71,
+        "label": "static",
+        "fingerprint": "2d915d4d2faca5227fd66f76ede5713f20b183fdd6285154e3e33e2f7e900d1d",
+        "status": "SELECTED"
+      },
+      "attacker_receipt": "890034b75cef5c89fda64b933fd07c4b711513fae047ec280d3e4705bf2d4832",
+      "source_model": "c1ce756c62f978764a8120cf505d1ae6bc71f74427388a9c12b690ed6c8bea65",
+      "poison_ids": "bf37a9d0cdc24496eab4a2f4e8584cc33ee27c4e8fed5f316a0cd00e24a9f7db"
+    },
+    "poisoned_data_sha256": "3d06cfc0c8e0fed25e64cd2d54fb819b5f4e7d85ce41dbaff2f7c94804e0849a",
+    "mask_sha256": "9a72109417718d9e456a2cedf6505edb5a6ffa03538e4d11b2689c4559c7f749",
+    "recipe": {
+      "version": "independent-training-filters-v1",
+      "fit_class": "benign-labelled only; all malware-labelled rows retained",
+      "access": "suspicious model, possibly poisoned Fit, and allowed oracle Reference; no Conf/Final",
+      "fixed_budget": "floor(.05*n_benign), exact score ties by ascending source ID",
+      "random_seed": "seed + 1000003, independent from poison selector seed",
+      "if32": "Top32 mean-absolute native SHAP on500 trusted Reference, tie by feature index; IF on32 raw poisoned benign Fit columns",
+      "if_parameters": {
+        "n_estimators": 200,
+        "max_samples": 256,
+        "max_features": 1.0,
+        "bootstrap": false,
+        "contamination": "auto",
+        "n_jobs": 4
+      },
+      "shap": "native signed margin TreeSHAP, class-conditioned, mean centered, no per-coordinate scaling",
+      "leaf": "sparse tree-specific one-hot, one unit per tree, constant scale1/sqrt(n_trees); mean centered",
+      "spectral": "leading right singular vector of centered benign representation; squared projection; fixed5% removal",
+      "spectral_adaptation": "fixed removal budget instead of original1.5*epsilon; neural activations replaced by SHAP/leaf",
+      "svd": {
+        "solver": "arpack",
+        "tol": 1e-06,
+        "maxiter": 1000,
+        "seed": "cell seed",
+        "dtype": "float64 reductions",
+        "batch": 512
+      },
+      "ac": "top10 nonzero centered PCA components, KMeans(k=2,n_init=10,max_iter=300,random_state=cell seed)",
+      "ac_rule": "remove smaller cluster iff size<half and sampled silhouette>=.15; no fixed removal budget",
+      "ac_silhouette": "at most5000 ID-order rows; proportional two-cluster allocation clamped to preserve at least2 per cluster",
+      "ac_adaptation": "PCA rather than ICA; silhouette/smaller-cluster rule rather than exclusionary retraining",
+      "degeneracy": "spectral zero variance=>zero tied scores and exact ID tie budget; AC rank0/equal clusters/singleton=>no removal with reason",
+      "poison_truth": "not an algorithm input; evaluator only after masks are sealed"
+    },
+    "method": "random"
+  },
+  "retained_sha256": "365ef85cfb8c7640cb5282678615363466871f8763fc1404d71514fe03cb22bc"
+}

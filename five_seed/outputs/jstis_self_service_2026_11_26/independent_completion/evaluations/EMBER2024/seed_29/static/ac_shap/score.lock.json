@@ -1,0 +1,14 @@
+{
+  "protocol": "fa17d0a3cfd0937dad9292de97e34dd49042d6f836ba28e3094022fef3d16e6b",
+  "endpoint": {
+    "cell": "EMBER2024/seed_29",
+    "dataset": "EMBER2024",
+    "seed": 29,
+    "label": "static",
+    "fingerprint": "432f236e7df0befecdebcabc6c8d8242f4d15f752faba039039569bf3e412adb",
+    "status": "SELECTED"
+  },
+  "method": "ac_shap",
+  "model_sha256": "adfb4879b3a2ae3611fff7b999b1a02bf704dc049a0c69fc3c6dfb1799695186",
+  "final_receipt": "ff36a6c1d8917bc60491f442f99b5a49489771c90f84c60893066e0e3d9b4480"
+}

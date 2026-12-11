@@ -1,0 +1,13 @@
+{
+  "status": "METADATA_ALLOCATED_NO_FEATURES_OPENED",
+  "files": {
+    "EMBER2018.roles.json": "ea9186f3218e1865d3790b42523b43e7523ddd37123148d3944e1d17f93b067b",
+    "EMBER2024.roles.json": "30b7ed53d8f08e1f0cdcca97cebcc186b1ef0bc54d66afe63c85f50f47a75e46",
+    "EXPOSURE_INVENTORY.json": "1ecdbd92386740bfb2472419deec2163f47f1c69e26dad49ea35fa456247ae03",
+    "failed_open.sqlite": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "steward.sqlite": "84f73548f2df588e61c759a800923295d0a73c76335d6311d3ed0287643d0358"
+  },
+  "code_sha256": "83407e06f95c742bd5001a528fec3d2f3536f17d45f92b264fd0ceda798c6433",
+  "historical_ledger_sha256": "db30885f9f03e86d932ea476519515dfef28385dbb1e3b86ac965f8d7295447f",
+  "scope": "Local inventoried history plus all November roles; no family/time independence"
+}

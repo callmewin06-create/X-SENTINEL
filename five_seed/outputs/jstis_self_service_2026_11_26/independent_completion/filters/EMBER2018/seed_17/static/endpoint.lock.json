@@ -1,0 +1,14 @@
+{
+  "protocol": "b5076a9fed2177da5e4949cdddd38d6c34dbfbf955551d0ff086ce7b683909ab",
+  "endpoint": {
+    "cell": "EMBER2018/seed_17",
+    "dataset": "EMBER2018",
+    "seed": 17,
+    "label": "static",
+    "fingerprint": "209444e3aa20bb896840e285be168ffe68fae118c5cf20ac4756fc3cab12cbd9",
+    "status": "SELECTED"
+  },
+  "attacker_receipt": "078a7184c0bc4033af27b93ba2608740997ce97cad2e960f707b0e0e8046234c",
+  "source_model": "139d2e8cbebf5ff6458c34b1d403f02cfbcad72d9d4c5ebe44bbdc73e9fbc82d",
+  "poison_ids": "7cf47764360be5ce47485a8ae10d3b6ff3cd61f94477b36216e5056edaa11b27"
+}

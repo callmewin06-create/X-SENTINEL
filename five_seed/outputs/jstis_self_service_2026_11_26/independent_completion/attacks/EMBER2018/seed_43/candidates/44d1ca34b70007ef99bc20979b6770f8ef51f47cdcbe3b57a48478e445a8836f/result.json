@@ -1,0 +1,149 @@
+{
+  "fitkey": "0d953676b4bc9259b5101456c6faf6b5437df27311020830e9ffa155fbbd92b6",
+  "scorekey": "9f3ce6e7aaa9cc0e34c29085d78cee82a7eaa82263357c30b19c67f2b61df261",
+  "model_sha256": "ec9f213b9b88a68278de914714863db94e21302ebaf932cf3fef9f77368deedd",
+  "metrics": {
+    "eligible": 4864,
+    "asr": 1.0,
+    "paired_gain": 0.7008634868421053,
+    "accuracy_drop": -0.000500000000000056,
+    "mean_vmc": 0.6095228274605611,
+    "joint_reduced_evasion": 0.414,
+    "mean_reduced": 0.954755,
+    "oracle_threshold": 0.9610000000000001,
+    "oracle_search_rows": 1000,
+    "oracle_reference_rows": 500,
+    "oracle_calibration_rows": 2000
+  },
+  "screen": {
+    "n_eligible": 4864,
+    "asr": {
+      "rate": 1.0,
+      "n": 4864,
+      "count": 4864,
+      "wilson95": [
+        0.9992108496438942,
+        1.0
+      ]
+    },
+    "clean_trigger_asr": {
+      "rate": 0.29913651315789475,
+      "n": 4864,
+      "count": 1455,
+      "wilson95": [
+        0.2864313726065068,
+        0.3121586766936228
+      ]
+    },
+    "paired_gain": 0.7008634868421053,
+    "new_evasions": {
+      "rate": 0.7008634868421053,
+      "n": 4864,
+      "count": 3409,
+      "wilson95": [
+        0.6878413233063773,
+        0.7135686273934932
+      ]
+    },
+    "lost_evasions": {
+      "rate": 0.0,
+      "n": 4864,
+      "count": 0,
+      "wilson95": [
+        0.0,
+        0.0007891503561056351
+      ]
+    },
+    "clean_performance": {
+      "accuracy": 0.9732,
+      "tpr": {
+        "rate": 0.9728,
+        "n": 5000,
+        "count": 4864,
+        "wilson95": [
+          0.9679153866664605,
+          0.9769586743742935
+        ]
+      },
+      "fpr": {
+        "rate": 0.0264,
+        "n": 5000,
+        "count": 132,
+        "wilson95": [
+          0.022306626510353804,
+          0.031220540772004313
+        ]
+      },
+      "auroc": 0.9966016799999999
+    },
+    "poisoned_clean_performance": {
+      "accuracy": 0.9737,
+      "tpr": {
+        "rate": 0.9748,
+        "n": 5000,
+        "count": 4874,
+        "wilson95": [
+          0.9700775791716395,
+          0.9787934110613344
+        ]
+      },
+      "fpr": {
+        "rate": 0.0274,
+        "n": 5000,
+        "count": 137,
+        "wilson95": [
+          0.023225161392217846,
+          0.03230047048625015
+        ]
+      },
+      "auroc": 0.9964753199999999
+    },
+    "accuracy_drop": -0.000500000000000056,
+    "strong": true,
+    "stealth": true,
+    "strong_and_stealth": true,
+    "preserve_run": true,
+    "interpretation": "Predeclared heuristics; weak or failed runs remain evidence"
+  },
+  "trigger": {
+    "family": "supplementary_noquota",
+    "profile": "vector_stress",
+    "schema_version": "ember-v2-2381-views-v2",
+    "schema_sha256": "2dc378995e47ff67313334b27ff90014008484d24491765ba635abd5cdd0a2c0",
+    "indices": [
+      615,
+      626,
+      637,
+      655,
+      683,
+      691,
+      930,
+      2355,
+      2359,
+      2364
+    ],
+    "values": [
+      101.0,
+      1486255744.0,
+      -1.0,
+      1.0,
+      19.0,
+      90.0,
+      7.0,
+      1460.0,
+      3608.0,
+      10348.0
+    ]
+  },
+  "oracle_physical_queries": 1,
+  "oracle_internal_rows": 3500,
+  "process_memory": {
+    "worker_pid": 14612,
+    "peak_working_set_bytes": 6463336448,
+    "peak_commit_bytes": 3351932928
+  },
+  "system_memory": {
+    "total": 16438382592,
+    "available": 6254051328
+  }
+}

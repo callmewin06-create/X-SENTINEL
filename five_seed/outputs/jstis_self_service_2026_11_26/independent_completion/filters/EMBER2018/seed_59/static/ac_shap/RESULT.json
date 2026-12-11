@@ -1,0 +1,36 @@
+{
+  "endpoint": {
+    "cell": "EMBER2018/seed_59",
+    "dataset": "EMBER2018",
+    "seed": 59,
+    "label": "static",
+    "fingerprint": "70961dcd69bc9589c3bf9fd4726a79a00e613818c257b5dcda213f98282cc3c0",
+    "status": "SELECTED"
+  },
+  "method": "ac_shap",
+  "status": "RETRAINED",
+  "removed_count": 47128,
+  "poison_total": 4000,
+  "poison_removed": 4000,
+  "unpoisoned_removed": 43128,
+  "retrain_and_persist_seconds": 97.31973360001575,
+  "files": {
+    "keep.npy": "c18553c1fc57651e721c407c6f86786c326cb41b5f779f7c43191e7f9adba419",
+    "mask.lock.json": "de60d6012bd5d2cddfee3dad2d38175cce3f577153515fd7b1677409cadaae8d",
+    "model.training.json": "e0160647be8b44e4c90d2e6c7c8a214f3e4cee1c170d21a1ebe15c23ba93898b",
+    "model.txt": "be313d15183507eb79c2b4ccb525944c234e6c096b4b90b24e90342b4dd677dc",
+    "removed_ids.npy": "49e906c64c81dafe01fb9728ebe1b5f09ad0358a0482375f408ae38305023125",
+    "selection.npz": "e74b0e72b04a2a3f8919db36bbb3d2f7f4b066c32e6c585ffeb099c79367dce6",
+    "training_data.lock.json": "7b56f67f69b85dba65c7fff11ad65d9d77cd4b248e7a7ca6ce3018fd8af2aece"
+  },
+  "model_sha256": "be313d15183507eb79c2b4ccb525944c234e6c096b4b90b24e90342b4dd677dc",
+  "process_memory": {
+    "worker_pid": 12688,
+    "peak_working_set_bytes": 7851712512,
+    "peak_commit_bytes": 3501486080
+  },
+  "system_memory": {
+    "total": 16438382592,
+    "available": 5063049216
+  }
+}

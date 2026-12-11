@@ -1,0 +1,101 @@
+{
+  "note": "Explicit RNG seeds for original Windows path-derived sampling; preserve these seeds on other platforms",
+  "rows": [
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_17\\concentrated_structural\\rate_0.02",
+      "rng_seed": 2705443671
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_17\\spread_structural\\rate_0.005",
+      "rng_seed": 36732552
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_17\\spread_structural\\rate_0.01",
+      "rng_seed": 3504964323
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_17\\spread_structural\\rate_0.02",
+      "rng_seed": 2369516784
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_29\\concentrated_structural\\rate_0.02",
+      "rng_seed": 2716067340
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_29\\spread_structural\\rate_0.005",
+      "rng_seed": 826656697
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_29\\spread_structural\\rate_0.01",
+      "rng_seed": 3542630296
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_29\\spread_structural\\rate_0.02",
+      "rng_seed": 610701557
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_43\\concentrated_structural\\rate_0.02",
+      "rng_seed": 1018031189
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_43\\spread_structural\\rate_0.005",
+      "rng_seed": 3997876576
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_43\\spread_structural\\rate_0.01",
+      "rng_seed": 2092502501
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2018\\seed_43\\spread_structural\\rate_0.02",
+      "rng_seed": 1416641670
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_17\\cross_3view_stress\\rate_0.005",
+      "rng_seed": 1976712929
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_17\\cross_3view_stress\\rate_0.01",
+      "rng_seed": 2679030234
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_17\\cross_3view_stress\\rate_0.02",
+      "rng_seed": 3907035743
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_17\\spread_structural\\rate_0.02",
+      "rng_seed": 2577903917
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_29\\cross_3view_stress\\rate_0.005",
+      "rng_seed": 1216440914
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_29\\cross_3view_stress\\rate_0.01",
+      "rng_seed": 1536560129
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_29\\cross_3view_stress\\rate_0.02",
+      "rng_seed": 4109710940
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_29\\spread_structural\\rate_0.02",
+      "rng_seed": 3119005925
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_43\\cross_3view_stress\\rate_0.005",
+      "rng_seed": 192278211
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_43\\cross_3view_stress\\rate_0.01",
+      "rng_seed": 2481321347
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_43\\cross_3view_stress\\rate_0.02",
+      "rng_seed": 1432212597
+    },
+    {
+      "relative_windows_path": "outputs\\teacher_revision_2026_10_27\\adaptive_multiview\\EMBER2024\\seed_43\\spread_structural\\rate_0.02",
+      "rng_seed": 995295600
+    }
+  ]
+}

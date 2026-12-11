@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "table_rows_checked": 10,
+  "new_experiments": false,
+  "rows": [
+    {
+      "cohort": "EMBER2018 restricted",
+      "method": "TADR",
+      "runs": 12,
+      "values": [
+        "37.15",
+        "1.92",
+        "43.07"
+      ]
+    },
+    {
+      "cohort": "EMBER2018 restricted",
+      "method": "VMC",
+      "runs": 12,
+      "values": [
+        "14.54",
+        "0.76",
+        "55.98"
+      ]
+    },
+    {
+      "cohort": "EMBER2018 restricted",
+      "method": "Reduced",
+      "runs": 12,
+      "values": [
+        "35.75",
+        "0.52",
+        "39.92"
+      ]
+    },
+    {
+      "cohort": "EMBER2018 restricted",
+      "method": "Full",
+      "runs": 12,
+      "values": [
+        "42.94",
+        "0.78",
+        "35.22"
+      ]
+    },
+    {
+      "cohort": "EMBER2024 restricted",
+      "method": "VMC",
+      "runs": 3,
+      "values": [
+        "60.64",
+        "1.05",
+        "22.22"
+      ]
+    },
+    {
+      "cohort": "EMBER2024 restricted",
+      "method": "Reduced",
+      "runs": 3,
+      "values": [
+        "48.33",
+        "0.78",
+        "29.38"
+      ]
+    },
+    {
+      "cohort": "EMBER2024 restricted",
+      "method": "Full",
+      "runs": 3,
+      "values": [
+        "59.75",
+        "0.83",
+        "22.78"
+      ]
+    },
+    {
+      "cohort": "EMBER2024 Cross",
+      "method": "VMC",
+      "runs": 9,
+      "values": [
+        "1.84",
+        "1.11",
+        "97.69"
+      ]
+    },
+    {
+      "cohort": "EMBER2024 Cross",
+      "method": "Reduced",
+      "runs": 9,
+      "values": [
+        "0.00",
+        "0.75",
+        "99.51"
+      ]
+    },
+    {
+      "cohort": "EMBER2024 Cross",
+      "method": "Full",
+      "runs": 9,
+      "values": [
+        "5.56",
+        "0.93",
+        "94.00"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1044 @@
+{
+  "status": "SELECTED_ON_SEARCH",
+  "arm": "reduced_oracle",
+  "budget_completed": 16,
+  "selected": {
+    "step": 9,
+    "fingerprint": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3",
+    "parent": "411938a3f8c6e823f10446ece2628962bc2ef31f9301bb3f4bc151ec43199d3f",
+    "trigger": [
+      [
+        474,
+        0.005365988705307245
+      ],
+      [
+        541,
+        0.008142252452671528
+      ],
+      [
+        615,
+        964.0
+      ],
+      [
+        620,
+        237.0
+      ],
+      [
+        626,
+        1358782208.0
+      ],
+      [
+        637,
+        -1.0
+      ],
+      [
+        683,
+        1.0
+      ],
+      [
+        2274,
+        -7.0
+      ],
+      [
+        2355,
+        7760.0
+      ],
+      [
+        2359,
+        3608.0
+      ]
+    ],
+    "metrics": {
+      "eligible": 4860,
+      "asr": 0.9962962962962963,
+      "paired_gain": 0.8853909465020576,
+      "accuracy_drop": 0.0006000000000000449,
+      "mean_vmc": 0.4905493674866335,
+      "joint_reduced_evasion": 0.996,
+      "mean_reduced": 0.728354,
+      "oracle_threshold": 0.954,
+      "oracle_search_rows": 1000,
+      "oracle_reference_rows": 500,
+      "oracle_calibration_rows": 2000
+    },
+    "incumbent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3"
+  },
+  "trajectory": [
+    {
+      "step": 0,
+      "fingerprint": "8483c745888248aba7ae26bc3384c0e140b6dda8b9197ce097bb1a4918cd0428",
+      "parent": null,
+      "trigger": [
+        [
+          615,
+          136.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          655,
+          1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          691,
+          13.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ],
+        [
+          2364,
+          4192.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9993827160493827,
+        "paired_gain": 0.8520576131687243,
+        "accuracy_drop": 9.999999999998899e-05,
+        "mean_vmc": 0.5670128153543841,
+        "joint_reduced_evasion": 0.567,
+        "mean_reduced": 0.9080640000000001,
+        "oracle_threshold": 0.9530000000000001,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "8483c745888248aba7ae26bc3384c0e140b6dda8b9197ce097bb1a4918cd0428"
+    },
+    {
+      "step": 1,
+      "fingerprint": "699ded5f939aabaf8ae0702cdce429b0bf5ac52283d616a3e149b3fdff906c88",
+      "parent": "8483c745888248aba7ae26bc3384c0e140b6dda8b9197ce097bb1a4918cd0428",
+      "trigger": [
+        [
+          615,
+          136.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          655,
+          1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          691,
+          13.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ],
+        [
+          2364,
+          49536.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.998559670781893,
+        "paired_gain": 0.8248971193415637,
+        "accuracy_drop": -0.0004999999999999449,
+        "mean_vmc": 0.5758170260121792,
+        "joint_reduced_evasion": 0.546,
+        "mean_reduced": 0.917567,
+        "oracle_threshold": 0.954,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "8483c745888248aba7ae26bc3384c0e140b6dda8b9197ce097bb1a4918cd0428"
+    },
+    {
+      "step": 2,
+      "fingerprint": "718d0ea2358905b3dd2419c8132650387f432c1fa71dddd732ec5579b867a298",
+      "parent": "8483c745888248aba7ae26bc3384c0e140b6dda8b9197ce097bb1a4918cd0428",
+      "trigger": [
+        [
+          615,
+          136.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          655,
+          1.0
+        ],
+        [
+          683,
+          10.0
+        ],
+        [
+          691,
+          13.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ],
+        [
+          2364,
+          4192.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9997942386831276,
+        "paired_gain": 0.7179012345679012,
+        "accuracy_drop": 0.0,
+        "mean_vmc": 0.598873428032665,
+        "joint_reduced_evasion": 0.402,
+        "mean_reduced": 0.94103,
+        "oracle_threshold": 0.9530000000000001,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "8483c745888248aba7ae26bc3384c0e140b6dda8b9197ce097bb1a4918cd0428"
+    },
+    {
+      "step": 3,
+      "fingerprint": "c0ebc182a78a3d157ff0f6edbfe2819828e4fc2051c78b9f2b901991324eb216",
+      "parent": "8483c745888248aba7ae26bc3384c0e140b6dda8b9197ce097bb1a4918cd0428",
+      "trigger": [
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          615,
+          136.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          655,
+          1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ],
+        [
+          2364,
+          4192.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9967078189300411,
+        "paired_gain": 0.7938271604938272,
+        "accuracy_drop": -0.0010000000000000009,
+        "mean_vmc": 0.5600110546507782,
+        "joint_reduced_evasion": 0.628,
+        "mean_reduced": 0.893349,
+        "oracle_threshold": 0.95,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "c0ebc182a78a3d157ff0f6edbfe2819828e4fc2051c78b9f2b901991324eb216"
+    },
+    {
+      "step": 4,
+      "fingerprint": "987028b87d1b29eec1b6f9e6b3c315414f611fd3803be77bac6d036ecc3c1f93",
+      "parent": "c0ebc182a78a3d157ff0f6edbfe2819828e4fc2051c78b9f2b901991324eb216",
+      "trigger": [
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          541,
+          0.008142252452671528
+        ],
+        [
+          615,
+          136.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ],
+        [
+          2364,
+          4192.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9897119341563786,
+        "paired_gain": 0.8858024691358025,
+        "accuracy_drop": -0.00029999999999996696,
+        "mean_vmc": 0.5445161689974896,
+        "joint_reduced_evasion": 0.753,
+        "mean_reduced": 0.863897,
+        "oracle_threshold": 0.9510000000000001,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "987028b87d1b29eec1b6f9e6b3c315414f611fd3803be77bac6d036ecc3c1f93"
+    },
+    {
+      "step": 5,
+      "fingerprint": "6edf21e88b3f8c66e13316908406f4a05e0fdace9a7d69b2d7537357979f6d46",
+      "parent": "987028b87d1b29eec1b6f9e6b3c315414f611fd3803be77bac6d036ecc3c1f93",
+      "trigger": [
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          541,
+          0.008142252452671528
+        ],
+        [
+          615,
+          11.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ],
+        [
+          2364,
+          4192.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.992798353909465,
+        "paired_gain": 0.8921810699588477,
+        "accuracy_drop": 0.0,
+        "mean_vmc": 0.5677688460912278,
+        "joint_reduced_evasion": 0.538,
+        "mean_reduced": 0.8966379999999999,
+        "oracle_threshold": 0.946,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "987028b87d1b29eec1b6f9e6b3c315414f611fd3803be77bac6d036ecc3c1f93"
+    },
+    {
+      "step": 6,
+      "fingerprint": "52f92987fdff0431e4ed4666e5f2951e6294f038b53eb732833232be6db23a60",
+      "parent": "987028b87d1b29eec1b6f9e6b3c315414f611fd3803be77bac6d036ecc3c1f93",
+      "trigger": [
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          615,
+          136.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          921,
+          2.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ],
+        [
+          2364,
+          4192.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9882716049382716,
+        "paired_gain": 0.9065843621399177,
+        "accuracy_drop": -0.0010000000000000009,
+        "mean_vmc": 0.5554818950839401,
+        "joint_reduced_evasion": 0.687,
+        "mean_reduced": 0.885535,
+        "oracle_threshold": 0.952,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "987028b87d1b29eec1b6f9e6b3c315414f611fd3803be77bac6d036ecc3c1f93"
+    },
+    {
+      "step": 7,
+      "fingerprint": "f4b6391c40b22c0776e840dc74bf4987a1d30640a344453863151c9cfd7f2539",
+      "parent": "987028b87d1b29eec1b6f9e6b3c315414f611fd3803be77bac6d036ecc3c1f93",
+      "trigger": [
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          541,
+          0.008142252452671528
+        ],
+        [
+          615,
+          136.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          683,
+          5.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ],
+        [
+          2364,
+          4192.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.7353909465020576,
+        "paired_gain": 0.6390946502057613,
+        "accuracy_drop": 0.000300000000000078,
+        "mean_vmc": 0.48038700442034976,
+        "joint_reduced_evasion": 0.746,
+        "mean_reduced": 0.7143189999999999,
+        "oracle_threshold": 0.9530000000000001,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "987028b87d1b29eec1b6f9e6b3c315414f611fd3803be77bac6d036ecc3c1f93"
+    },
+    {
+      "step": 8,
+      "fingerprint": "411938a3f8c6e823f10446ece2628962bc2ef31f9301bb3f4bc151ec43199d3f",
+      "parent": "987028b87d1b29eec1b6f9e6b3c315414f611fd3803be77bac6d036ecc3c1f93",
+      "trigger": [
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          541,
+          0.008142252452671528
+        ],
+        [
+          615,
+          964.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ],
+        [
+          2364,
+          4192.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9930041152263375,
+        "paired_gain": 0.8874485596707818,
+        "accuracy_drop": 0.000500000000000056,
+        "mean_vmc": 0.5216280690304079,
+        "joint_reduced_evasion": 0.906,
+        "mean_reduced": 0.820529,
+        "oracle_threshold": 0.9510000000000001,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "411938a3f8c6e823f10446ece2628962bc2ef31f9301bb3f4bc151ec43199d3f"
+    },
+    {
+      "step": 9,
+      "fingerprint": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3",
+      "parent": "411938a3f8c6e823f10446ece2628962bc2ef31f9301bb3f4bc151ec43199d3f",
+      "trigger": [
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          541,
+          0.008142252452671528
+        ],
+        [
+          615,
+          964.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          2274,
+          -7.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9962962962962963,
+        "paired_gain": 0.8853909465020576,
+        "accuracy_drop": 0.0006000000000000449,
+        "mean_vmc": 0.4905493674866335,
+        "joint_reduced_evasion": 0.996,
+        "mean_reduced": 0.728354,
+        "oracle_threshold": 0.954,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3"
+    },
+    {
+      "step": 10,
+      "fingerprint": "e9985fec13d0e09500084cfcdae5f7477781afff35b32106407a4b0ba1f0d8c4",
+      "parent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3",
+      "trigger": [
+        [
+          541,
+          0.008142252452671528
+        ],
+        [
+          615,
+          964.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          821,
+          -16384.0
+        ],
+        [
+          2274,
+          -7.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9946502057613169,
+        "paired_gain": 0.8839506172839506,
+        "accuracy_drop": -0.00039999999999995595,
+        "mean_vmc": 0.5133976480911399,
+        "joint_reduced_evasion": 0.984,
+        "mean_reduced": 0.793024,
+        "oracle_threshold": 0.954,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3"
+    },
+    {
+      "step": 11,
+      "fingerprint": "fb2aa13b73a8aed108b80703b89da2cd3d4d928e459797ea5a04655adeda89fc",
+      "parent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3",
+      "trigger": [
+        [
+          450,
+          0.010148737579584122
+        ],
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          541,
+          0.008142252452671528
+        ],
+        [
+          615,
+          964.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          2274,
+          -7.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9604938271604938,
+        "paired_gain": 0.857201646090535,
+        "accuracy_drop": 0.000500000000000056,
+        "mean_vmc": 0.43228936094630155,
+        "joint_reduced_evasion": 0.96,
+        "mean_reduced": 0.571974,
+        "oracle_threshold": 0.948,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3"
+    },
+    {
+      "step": 12,
+      "fingerprint": "b48694cd8ff018373b5137aec87eb6edd486bceff052f359d8e483447fb6c989",
+      "parent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3",
+      "trigger": [
+        [
+          541,
+          0.008142252452671528
+        ],
+        [
+          615,
+          964.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          1287,
+          -4.0
+        ],
+        [
+          2274,
+          -7.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9938271604938271,
+        "paired_gain": 0.8831275720164609,
+        "accuracy_drop": -0.00029999999999996696,
+        "mean_vmc": 0.49208749556320447,
+        "joint_reduced_evasion": 0.993,
+        "mean_reduced": 0.7342430000000001,
+        "oracle_threshold": 0.954,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3"
+    },
+    {
+      "step": 13,
+      "fingerprint": "2f63d19d487dd3fa63dc23e7ea38e3141acbb2336ecf4940845e3d45a4c84388",
+      "parent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3",
+      "trigger": [
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          541,
+          0.008142252452671528
+        ],
+        [
+          615,
+          964.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          2274,
+          12.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.995679012345679,
+        "paired_gain": 0.8847736625514403,
+        "accuracy_drop": -0.0005999999999999339,
+        "mean_vmc": 0.49469099262378724,
+        "joint_reduced_evasion": 0.994,
+        "mean_reduced": 0.7341070000000001,
+        "oracle_threshold": 0.948,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3"
+    },
+    {
+      "step": 14,
+      "fingerprint": "2ce20331f25e33819fd6ed946273f61a91f5bbc2bc105de89ef929ab63cc9899",
+      "parent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3",
+      "trigger": [
+        [
+          100,
+          0.0042058746330440044
+        ],
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          541,
+          0.008142252452671528
+        ],
+        [
+          615,
+          964.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          2274,
+          -7.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.9936213991769547,
+        "paired_gain": 0.9796296296296296,
+        "accuracy_drop": -9.999999999998899e-05,
+        "mean_vmc": 0.4556091632240422,
+        "joint_reduced_evasion": 0.99,
+        "mean_reduced": 0.621023,
+        "oracle_threshold": 0.954,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3"
+    },
+    {
+      "step": 15,
+      "fingerprint": "71a73beb1a695057f77957ff0b1c9d3933d804d1e703a539cbc47ea00a1e806f",
+      "parent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3",
+      "trigger": [
+        [
+          474,
+          0.005365988705307245
+        ],
+        [
+          541,
+          0.007214587181806564
+        ],
+        [
+          615,
+          964.0
+        ],
+        [
+          620,
+          237.0
+        ],
+        [
+          626,
+          1358782208.0
+        ],
+        [
+          637,
+          -1.0
+        ],
+        [
+          683,
+          1.0
+        ],
+        [
+          2274,
+          -7.0
+        ],
+        [
+          2355,
+          7760.0
+        ],
+        [
+          2359,
+          3608.0
+        ]
+      ],
+      "metrics": {
+        "eligible": 4860,
+        "asr": 0.995679012345679,
+        "paired_gain": 0.8847736625514403,
+        "accuracy_drop": -0.00019999999999997797,
+        "mean_vmc": 0.5013973156480653,
+        "joint_reduced_evasion": 0.992,
+        "mean_reduced": 0.756971,
+        "oracle_threshold": 0.952,
+        "oracle_search_rows": 1000,
+        "oracle_reference_rows": 500,
+        "oracle_calibration_rows": 2000
+      },
+      "incumbent": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "FRESH_EVALUATION_SUMMARIZED",
+  "rows": 240,
+  "pair_rows": 840,
+  "sources": {
+    "outputs\\jstis_revision_2026_11_09\\followup\\evaluations\\EMBER2018\\per_attempt.csv": "47aa735d6d9049afdf6e5a4d4ad7136e8f6e08b3396792bc6aa3affa63ca9dd6",
+    "outputs\\jstis_revision_2026_11_09\\followup\\evaluations\\EMBER2024\\per_attempt.csv": "d01a316b6bc3fbef2dfbbb9222bb666bb46922fa6f6c5120262e2663731f8858"
+  },
+  "code_sha256": "ae03e2f99d82e17a81dae6960415939c8f48c54ed048653f209965968fbff967",
+  "declared_static_attempts": 36,
+  "declared_adaptive_arms": 12,
+  "no_valid_arms": 0,
+  "interpretation": "Macro over cells; sample SD across available seeds. No pooling of repeated IDs into independent binomial trials.",
+  "zero_denominators": "N/A; excluded from numerical macro means, with cell counts retained in all_attempts.csv"
+}

@@ -1,0 +1,23 @@
+{
+  "dataset": "EMBER2018",
+  "seed": 43,
+  "family": "spread_structural",
+  "rate": 0.005,
+  "n": 100,
+  "n_eligible": 95,
+  "start_joint_success": 44,
+  "end_joint_success": 55,
+  "new_joint_success": 11,
+  "start_main_evasion": 54,
+  "end_main_evasion": 66,
+  "max_queries": 32,
+  "mean_queries": 14.88,
+  "changed_columns_by_view": {
+    "structural": 61,
+    "behavioral": 49,
+    "metadata": 213
+  },
+  "source_sha256": "2df93168f53327a07d8fcd913add39963f6ed38fd307035239e7a034553183bf",
+  "scores_sha256": "8a8177b7dc878ed67af9663c129ec95f4ab22e9e727b6b440feb70a6bf36ec7d",
+  "elapsed_seconds": 10.481819700000415
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "Manifest and saved-score arithmetic/threshold/export consistency; external feature/model execution remains unverified",
+  "manifest_files_checked": 2875,
+  "score_results_checked": 160,
+  "independent_training_reproduced": false,
+  "original_feature_identity_verified": false,
+  "model_predictions_reproduced": false,
+  "malware_functionality_proven": false,
+  "canonical_metric_rows": 960,
+  "original_receipt_bindings_checked": 2953,
+  "external_bindings_explicitly_omitted": 696,
+  "filter_masks_verified": 120,
+  "logical_score_variants_verified": 160,
+  "summary_groups_recomputed": 192,
+  "common_success_rows_recomputed": 180
+}

@@ -1,0 +1,38 @@
+{
+  "original_package_manifest_sha256": "34c1a6dcea5b5eee8262315590aa8b3d7ca1eb922e5345ebd7541739146a6ddb",
+  "changes": [
+    {
+      "path": "five_seed/research/scripts/render_manuscript_word.py",
+      "original_sha256": "1aa4058609bef1379cdfcb83434cf995683dde049f43a9e96fccb1def5a5ad6d",
+      "published_sha256": "d4cd923b0ece94f526f7ad76b7818985e8027b82d969b9b6a8d64cbfdeb67917",
+      "scope": "Presentation-only repository link or external authoring-helper machine path; no scoring, training or experimental record changed"
+    },
+    {
+      "path": "five_seed/research/src/xsentinel/dashboard_chrome.py",
+      "original_sha256": "05163b3a36de670900db257cf767d488e35fd4f264fc8daa2ef9fd8d2cd034eb",
+      "published_sha256": "a333de67ae154a4b4a49128cc3094bb2756b547b5cb2d67568d310a5be466879",
+      "scope": "Presentation-only repository link or external authoring-helper machine path; no scoring, training or experimental record changed"
+    },
+    {
+      "path": "five_seed/research/src/xsentinel/result_pdf.py",
+      "original_sha256": "a726e79262a250874656003dda0e456963953ff44abe621b12bb699842290da3",
+      "published_sha256": "bd812656d5432746f7dac624cb37a4ef8307af064ef00d442c6777a516953ec2",
+      "scope": "Presentation-only repository link or external authoring-helper machine path; no scoring, training or experimental record changed"
+    },
+    {
+      "path": "historical/research/src/xsentinel/dashboard_chrome.py",
+      "original_sha256": "05163b3a36de670900db257cf767d488e35fd4f264fc8daa2ef9fd8d2cd034eb",
+      "published_sha256": "a333de67ae154a4b4a49128cc3094bb2756b547b5cb2d67568d310a5be466879",
+      "scope": "Presentation-only repository link or external authoring-helper machine path; no scoring, training or experimental record changed"
+    },
+    {
+      "path": "historical/research/src/xsentinel/result_pdf.py",
+      "original_sha256": "a726e79262a250874656003dda0e456963953ff44abe621b12bb699842290da3",
+      "published_sha256": "bd812656d5432746f7dac624cb37a4ef8307af064ef00d442c6777a516953ec2",
+      "scope": "Presentation-only repository link or external authoring-helper machine path; no scoring, training or experimental record changed"
+    }
+  ],
+  "scientific_receipts_modified": false,
+  "original_launch_code_snapshot_retained": true,
+  "scope": "Original launch snapshot hashes still describe original presentation files. This release makes only the explicitly listed anonymity substitutions."
+}

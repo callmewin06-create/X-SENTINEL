@@ -1,0 +1,23 @@
+{
+  "dataset": "EMBER2024",
+  "seed": 43,
+  "family": "spread_structural",
+  "rate": 0.02,
+  "n": 100,
+  "n_eligible": 97,
+  "start_joint_success": 36,
+  "end_joint_success": 42,
+  "new_joint_success": 6,
+  "start_main_evasion": 57,
+  "end_main_evasion": 64,
+  "max_queries": 32,
+  "mean_queries": 18.73,
+  "changed_columns_by_view": {
+    "structural": 89,
+    "behavioral": 70,
+    "metadata": 234
+  },
+  "source_sha256": "9da01d5380f85e7a2fd86a35f4bd1e13a09181403b6f50ee1fedffecd875100d",
+  "scores_sha256": "abc4e001b07401629f42e6dbe6009fed5a4fd427af8c9e8b019d1f158821f858",
+  "elapsed_seconds": 11.384175700000924
+}

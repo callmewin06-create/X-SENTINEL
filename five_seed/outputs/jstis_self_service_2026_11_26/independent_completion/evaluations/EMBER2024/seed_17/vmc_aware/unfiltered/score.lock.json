@@ -1,0 +1,14 @@
+{
+  "protocol": "fa17d0a3cfd0937dad9292de97e34dd49042d6f836ba28e3094022fef3d16e6b",
+  "endpoint": {
+    "cell": "EMBER2024/seed_17",
+    "dataset": "EMBER2024",
+    "seed": 17,
+    "label": "vmc_aware",
+    "fingerprint": "51434c19262e1918f76f06973459c8e96e49240d4b193c632a52ef039361aa75",
+    "status": "SELECTED"
+  },
+  "method": "unfiltered",
+  "model_sha256": "5f0789243e8f59579630bb44a9e4986183452137d649fcf024151c873918cbd4",
+  "final_receipt": "ff36a6c1d8917bc60491f442f99b5a49489771c90f84c60893066e0e3d9b4480"
+}

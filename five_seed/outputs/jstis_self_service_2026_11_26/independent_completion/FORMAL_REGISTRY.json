@@ -1,0 +1,65 @@
+{
+  "version": "independent-formal-attacks-v1",
+  "datasets": [
+    "EMBER2018",
+    "EMBER2024"
+  ],
+  "seeds": [
+    17,
+    29,
+    43,
+    59,
+    71
+  ],
+  "arms": [
+    "asr_only",
+    "vmc_aware",
+    "reduced_oracle"
+  ],
+  "logical_budget": 480,
+  "maximum_unique_poison_fits": 460,
+  "budget_per_arm": 16,
+  "metadata_receipt": "2debe33281117a96557e08ccd10c3b97eb82628cbd8b4a157af58465495abe46",
+  "oracle_receipts": {
+    "EMBER2018": "61913ff3d7d5bf4ea7fce4bc651e49a2091829cddda0d2e165fc53b0011a7141",
+    "EMBER2024": "43a2ba6c0e10ef5e11c00075ed7c9353b5542db01df36aff1d3a47a4ef10293c"
+  },
+  "baseline_audit_sha256": "b93f4aac373f05b054e1c4c8e69284e8b88c1fcff5244edc35b33796182d04fc",
+  "historical_data_reuse": "Existing Fit200K,Selection10K,Search10K; new Ref/Cal/Conf/Final",
+  "oracle_adaptive_reuse": "No independent calibration or population-FPR guarantee",
+  "code": {
+    "scripts/run_independent_attacks.py": "425f4e20bb0948bb36ca9dc69ecf551024b4689943fc446325d53d33610f51f2",
+    "scripts/run_independent_matrix.py": "eb2afd9b85b375c7ad2a78c533322c0ddb1e6bea25f1e992b26dd2f4369f6370",
+    "configs/primary_execution.json": "29a7ebae767009b1f88ed546c9c40e85a0cbb9dda1fc18406fbb56a409893373",
+    "src/xsentinel/experiment.py": "ed63eed26bc967573673d3313bcc31fb6b5d8cad4d19860a68cbc7e067219d2a",
+    "src/xsentinel/schema.py": "75e5cdc7fd6133ee56f33818b0c72bc5a339ae11d92fb2a59aa8439d5003ced0",
+    "src/xsentinel/attacks/primary.py": "9174af7b723b3971f46f03fc879d2c64b68beefa4ec4afd7b087173ce659fb57",
+    "src/xsentinel/attacks/selectors.py": "6968e7d0e03d392b8d09a98e7078befead77469a2229fffeb2e4053ad3360d27",
+    "src/xsentinel/attacks/sequential.py": "8fa04cb820580378ce6ea35b8dd6974e9f9baeda239592915c901d840aed8a98",
+    "src/xsentinel/attacks/screen.py": "adc9594a452a3bc265dab4316dbbda45106d5120e90ce599a55dba0890f6d75c",
+    "src/xsentinel/baselines/scores.py": "7fda26e4dc23da1ad2bb6fe767c5e7280a8e4007811776ae8c67705940b17017",
+    "src/xsentinel/detection/components.py": "f55204cc32eb54c418b74f123f1dc262e78646053089562d6ae80f578919e744",
+    "src/xsentinel/detection/calibration.py": "875eab8cf21e6c8a3c01d0b32d9b5de28b24b41ac51ab3fbe44c123e8b0933d4",
+    "src/xsentinel/revision/reviewer_core.py": "b62b6ae8368399b498580d36abf048c6a9d534be1428d6f992725a60c071e91a",
+    "src/xsentinel/revision/reduced_oracle.py": "75956cc4086740b226abcccfac9d6a54c604f9297b371788a867c663d2e586bc",
+    "src/xsentinel/revision/study_contract.py": "0c1ebf534264260708aad4bd50fabcaa6bf8ff213e6ef81d083b013c627aec6a"
+  },
+  "pilot_gate": {
+    "status": "ENGINEERING_GATE_PASSED_NOT_EFFECTIVENESS_VALIDATION",
+    "counts": {
+      "logical_evaluations": 12,
+      "unique_fits": 7,
+      "arm_status": {
+        "asr_only": "SELECTED_ON_SEARCH",
+        "vmc_aware": "SELECTED_ON_SEARCH",
+        "reduced_oracle": "SELECTED_ON_SEARCH"
+      }
+    },
+    "pilot_lock_sha256": "e35f9d885b9761fc3b2944f437a3c63881726bd3d85785a59e666ba31bf80790",
+    "peak_working_set_bytes": 6404194304,
+    "total_ram_bytes": 16438382592,
+    "mean_poison_training_seconds": 116.3007187714268,
+    "formal_training_only_projection_seconds": 53498.33063485633,
+    "caveat": "Projection excludes SHAP/oracle/I/O/auxiliaries/sanitization; not a walltime ETA"
+  }
+}

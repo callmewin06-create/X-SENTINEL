@@ -1,0 +1,55 @@
+{
+  "source": "evaluations\\EMBER2024\\seed_59\\asr_only\\unfiltered",
+  "semantic": {
+    "protocol": "fa17d0a3cfd0937dad9292de97e34dd49042d6f836ba28e3094022fef3d16e6b",
+    "model": "20a669c95ad8e12625cbfcf326ae32d4e16a75c8e649e9a3f68264982c38c79a",
+    "final": "ff36a6c1d8917bc60491f442f99b5a49489771c90f84c60893066e0e3d9b4480",
+    "oracle": "43a2ba6c0e10ef5e11c00075ed7c9353b5542db01df36aff1d3a47a4ef10293c",
+    "schema": "5332d4b429eb10e2ba736324f38f17f29211c68226f6e98e6deada29c0686ccc",
+    "trigger": [
+      [
+        482,
+        0.004720447119325399
+      ],
+      [
+        702,
+        0.0
+      ],
+      [
+        739,
+        1.0
+      ],
+      [
+        773,
+        13.0
+      ],
+      [
+        2285,
+        -24.0
+      ],
+      [
+        2413,
+        7544.0
+      ],
+      [
+        2417,
+        1.0
+      ],
+      [
+        2477,
+        5.0
+      ],
+      [
+        2478,
+        1646294528.0
+      ],
+      [
+        2547,
+        0.0
+      ]
+    ],
+    "clean": "ae9c4415b8c362980b47f9b827dae7d7f8d0fbcae15eea27e88f10a4526e8dbc",
+    "behavioral": "6ccc59a2e95ea896a6d32e85dfbf540a8c62760b1d803dacb8d32375906215d0"
+  },
+  "source_results_sha256": "523074638c4854d4457269249ba9d5b1e900fc034e8b29fe2055010beb2f6e49"
+}

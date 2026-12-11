@@ -1,0 +1,44 @@
+{
+  "endpoint": {
+    "cell": "EMBER2018/seed_29",
+    "dataset": "EMBER2018",
+    "seed": 29,
+    "label": "reduced_oracle",
+    "fingerprint": "530e60ade0d0846b89a20c57a29018781c031ce55499f902d2afdc9fb6055afa",
+    "status": "SELECTED"
+  },
+  "embedding_profiles": [
+    {
+      "representation": "shap",
+      "elapsed_seconds": 431.2462077999953,
+      "process_memory": {
+        "worker_pid": 12688,
+        "peak_working_set_bytes": 7851712512,
+        "peak_commit_bytes": 3426992128
+      },
+      "system_memory": {
+        "total": 16438382592,
+        "available": 4568293376
+      }
+    },
+    {
+      "representation": "leaf",
+      "elapsed_seconds": 35.56651789997704,
+      "process_memory": {
+        "worker_pid": 12688,
+        "peak_working_set_bytes": 7851712512,
+        "peak_commit_bytes": 3426992128
+      },
+      "system_memory": {
+        "total": 16438382592,
+        "available": 4765151232
+      }
+    }
+  ],
+  "total_elapsed_seconds": 1153.2419486000435,
+  "process_memory": {
+    "worker_pid": 12688,
+    "peak_working_set_bytes": 7851712512,
+    "peak_commit_bytes": 3483164672
+  }
+}

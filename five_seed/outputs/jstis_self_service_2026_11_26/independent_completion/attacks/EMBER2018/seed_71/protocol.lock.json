@@ -1,0 +1,95 @@
+{
+  "version": "independent-reduced-oracle-v1",
+  "oracle_receipt_sha256": "61913ff3d7d5bf4ea7fce4bc651e49a2091829cddda0d2e165fc53b0011a7141",
+  "oracle_code_sha256": "75956cc4086740b226abcccfac9d6a54c604f9297b371788a867c663d2e586bc",
+  "threat_model": "declared exact defender score oracle; Ref/Cal adaptive reuse; Conf/Final sealed",
+  "dataset": "EMBER2018",
+  "seed": 71,
+  "attacker_receipt_sha256": "078a7184c0bc4033af27b93ba2608740997ce97cad2e960f707b0e0e8046234c",
+  "schema_sha256": "2dc378995e47ff67313334b27ff90014008484d24491765ba635abd5cdd0a2c0",
+  "execution": {
+    "purpose": "Approved primary protocol execution; retain existing research model parameters",
+    "rounds": 500,
+    "view_rounds": 150,
+    "params": {
+      "objective": "binary",
+      "num_leaves": 64,
+      "learning_rate": 0.05,
+      "max_bin": 255,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "num_threads": 4,
+      "verbosity": -1,
+      "deterministic": true,
+      "force_col_wise": true
+    },
+    "detector": {
+      "strip_n": 50,
+      "strip_alpha": 0.5,
+      "malware_threshold": 0.5,
+      "fpr": 0.01,
+      "enable_m5": false
+    },
+    "score_batch_size": 128,
+    "bootstrap_repeats": 1000,
+    "latency_samples": 100
+  },
+  "screen": {
+    "min_eligible": 1000,
+    "min_asr": 0.5,
+    "min_paired_gain": 0.2,
+    "strict_max_accuracy_drop": 0.005
+  },
+  "selectors": [
+    "count_abs_shap"
+  ],
+  "profiles": [
+    "vector_stress"
+  ],
+  "k": 10,
+  "rate": 0.02,
+  "denominator": "all_fit",
+  "budget_per_arm": 16,
+  "objective_n": 1000,
+  "view_quotas": null,
+  "optimizer_roles": [
+    "fit",
+    "selection",
+    "development"
+  ],
+  "oracle_roles": [
+    "reference",
+    "calibration"
+  ],
+  "confirmation_final_opened": [],
+  "oracle_scoring": {
+    "reference_rows": 500,
+    "calibration_rows": 2000,
+    "objective_rows": 1000,
+    "calibration_batch": 2000,
+    "objective_batch": 128,
+    "strict_alert": "score > tau"
+  },
+  "code": {
+    "experiment.py": "ed63eed26bc967573673d3313bcc31fb6b5d8cad4d19860a68cbc7e067219d2a",
+    "schema.py": "75e5cdc7fd6133ee56f33818b0c72bc5a339ae11d92fb2a59aa8439d5003ced0",
+    "attacks/primary.py": "9174af7b723b3971f46f03fc879d2c64b68beefa4ec4afd7b087173ce659fb57",
+    "attacks/selectors.py": "6968e7d0e03d392b8d09a98e7078befead77469a2229fffeb2e4053ad3360d27",
+    "attacks/sequential.py": "8fa04cb820580378ce6ea35b8dd6974e9f9baeda239592915c901d840aed8a98",
+    "attacks/screen.py": "adc9594a452a3bc265dab4316dbbda45106d5120e90ce599a55dba0890f6d75c",
+    "baselines/scores.py": "7fda26e4dc23da1ad2bb6fe767c5e7280a8e4007811776ae8c67705940b17017",
+    "detection/components.py": "f55204cc32eb54c418b74f123f1dc262e78646053089562d6ae80f578919e744",
+    "detection/calibration.py": "875eab8cf21e6c8a3c01d0b32d9b5de28b24b41ac51ab3fbe44c123e8b0933d4",
+    "revision/reviewer_core.py": "b62b6ae8368399b498580d36abf048c6a9d534be1428d6f992725a60c071e91a",
+    "revision/reduced_oracle.py": "75956cc4086740b226abcccfac9d6a54c604f9297b371788a867c663d2e586bc"
+  },
+  "runner_sha256": "425f4e20bb0948bb36ca9dc69ecf551024b4689943fc446325d53d33610f51f2",
+  "vmc_version": "max-view-absolute-shap-share-v1",
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "1.26.4",
+    "lightgbm": "4.6.0"
+  },
+  "poison_buffer": "file-backed-float32-batches128"
+}

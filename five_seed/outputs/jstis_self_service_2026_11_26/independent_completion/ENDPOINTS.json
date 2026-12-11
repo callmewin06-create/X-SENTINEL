@@ -1,0 +1,322 @@
+[
+  {
+    "cell": "EMBER2018/seed_17",
+    "dataset": "EMBER2018",
+    "seed": 17,
+    "label": "static",
+    "fingerprint": "209444e3aa20bb896840e285be168ffe68fae118c5cf20ac4756fc3cab12cbd9",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_17",
+    "dataset": "EMBER2018",
+    "seed": 17,
+    "label": "asr_only",
+    "fingerprint": "e0355b76f75cd2ae2599bbcf159197f1108eea1b48403371f07d3d6546e3ac52",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_17",
+    "dataset": "EMBER2018",
+    "seed": 17,
+    "label": "vmc_aware",
+    "fingerprint": "91b6a1b2b5e0741ccde6c9d8d7d9e8b892cecbfc3acbb09a4a359569d73db1d1",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_17",
+    "dataset": "EMBER2018",
+    "seed": 17,
+    "label": "reduced_oracle",
+    "fingerprint": "c58c8282c3a9a43647b23efe7d3d98bdb8f799e3d2884685f27deb229706b4ee",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_29",
+    "dataset": "EMBER2018",
+    "seed": 29,
+    "label": "static",
+    "fingerprint": "d7c667072de5524cd454d720e8fa91f50c4e9425f6d07d5c6f05997a28b85a66",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_29",
+    "dataset": "EMBER2018",
+    "seed": 29,
+    "label": "asr_only",
+    "fingerprint": "1c14d1f854831896f0c566dc50566188a3e9f0068ed645ffe59ba535eec8fa3c",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_29",
+    "dataset": "EMBER2018",
+    "seed": 29,
+    "label": "vmc_aware",
+    "fingerprint": "f3ec1ca885f641a2202f03118112f019884d3c7c29c7d1a4f6d61f2a6949bb29",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_29",
+    "dataset": "EMBER2018",
+    "seed": 29,
+    "label": "reduced_oracle",
+    "fingerprint": "530e60ade0d0846b89a20c57a29018781c031ce55499f902d2afdc9fb6055afa",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_43",
+    "dataset": "EMBER2018",
+    "seed": 43,
+    "label": "static",
+    "fingerprint": "6c2a9f3a37fadfd9f1ef72788fe0a44c77cd965e6f715c8487d731fc14afe64c",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_43",
+    "dataset": "EMBER2018",
+    "seed": 43,
+    "label": "asr_only",
+    "fingerprint": "cf1a7b68c26c011ed85c04d349aea4661a5b166d1dcb8901ce169e7210b86879",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_43",
+    "dataset": "EMBER2018",
+    "seed": 43,
+    "label": "vmc_aware",
+    "fingerprint": "52485be6bd8c52371ccd016a1b3e7d9c6332244ca8691b82c53cd2f11ffd941f",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_43",
+    "dataset": "EMBER2018",
+    "seed": 43,
+    "label": "reduced_oracle",
+    "fingerprint": "f3bd345cd30358fcfbc626d417d76e4eb89e18f7c5f3fedf20df115b276061f8",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_59",
+    "dataset": "EMBER2018",
+    "seed": 59,
+    "label": "static",
+    "fingerprint": "70961dcd69bc9589c3bf9fd4726a79a00e613818c257b5dcda213f98282cc3c0",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_59",
+    "dataset": "EMBER2018",
+    "seed": 59,
+    "label": "asr_only",
+    "fingerprint": "99002076d41e33394ad4e048fcfd371c43d6e3aad57c145019ba58afb7a40503",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_59",
+    "dataset": "EMBER2018",
+    "seed": 59,
+    "label": "vmc_aware",
+    "fingerprint": "fb94d1f6c0d84dd9ecff89a4c260d8bbc8f9a947c36eb2288900968e12fbb518",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_59",
+    "dataset": "EMBER2018",
+    "seed": 59,
+    "label": "reduced_oracle",
+    "fingerprint": "247814324a480996f6c15c8bcf7042744683bd193db4ea7963205bb825281ec3",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_71",
+    "dataset": "EMBER2018",
+    "seed": 71,
+    "label": "static",
+    "fingerprint": "8483c745888248aba7ae26bc3384c0e140b6dda8b9197ce097bb1a4918cd0428",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_71",
+    "dataset": "EMBER2018",
+    "seed": 71,
+    "label": "asr_only",
+    "fingerprint": "c271020c20dd19887bb8647b217f12a62c90a639abe012116a85607ea3c31046",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_71",
+    "dataset": "EMBER2018",
+    "seed": 71,
+    "label": "vmc_aware",
+    "fingerprint": "865e1f251865b63da8895e2d6f3e2b0417417b292b4525f9a9023cb994f168fd",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2018/seed_71",
+    "dataset": "EMBER2018",
+    "seed": 71,
+    "label": "reduced_oracle",
+    "fingerprint": "89751d967b8440cc3b02697c0d2209b3388245e05cfdb2658ae62d575d36d5c3",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_17",
+    "dataset": "EMBER2024",
+    "seed": 17,
+    "label": "static",
+    "fingerprint": "e072ec7d86e4de00a0a677c50dd829f43c87ed2e41fa0103c5bda5612659461d",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_17",
+    "dataset": "EMBER2024",
+    "seed": 17,
+    "label": "asr_only",
+    "fingerprint": "79f9775d3dd06ddf7cf4de16e24b5ee1a5d8cbfbd2853fb9d2af3459440b8dc6",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_17",
+    "dataset": "EMBER2024",
+    "seed": 17,
+    "label": "vmc_aware",
+    "fingerprint": "51434c19262e1918f76f06973459c8e96e49240d4b193c632a52ef039361aa75",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_17",
+    "dataset": "EMBER2024",
+    "seed": 17,
+    "label": "reduced_oracle",
+    "fingerprint": "0b26127726d2c0aa3132adfed38403a05d662e0f47aef55c10dcb9359fa33739",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_29",
+    "dataset": "EMBER2024",
+    "seed": 29,
+    "label": "static",
+    "fingerprint": "432f236e7df0befecdebcabc6c8d8242f4d15f752faba039039569bf3e412adb",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_29",
+    "dataset": "EMBER2024",
+    "seed": 29,
+    "label": "asr_only",
+    "fingerprint": "a2b8d36bd1535ca3cc94563fabdefa39a0d78dddb2001a17f9aa0d36882ab2c4",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_29",
+    "dataset": "EMBER2024",
+    "seed": 29,
+    "label": "vmc_aware",
+    "fingerprint": "22ba23c9ff9b62c945d070773c76d8ad1080889f463ad0267b46d6cf95192952",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_29",
+    "dataset": "EMBER2024",
+    "seed": 29,
+    "label": "reduced_oracle",
+    "fingerprint": "d775fa733d579b482d1e7bbd5e0038d7e0e19712fa30b75170abd978454fa378",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_43",
+    "dataset": "EMBER2024",
+    "seed": 43,
+    "label": "static",
+    "fingerprint": "bf76098e0ee7de03ded17b5f4876ba9cd6cb6969c11611ae9066f9607281c55d",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_43",
+    "dataset": "EMBER2024",
+    "seed": 43,
+    "label": "asr_only",
+    "fingerprint": "1657979fabcb8d534b642d320b6f2613835fa102c8926322ae2d92e6dffdd4b2",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_43",
+    "dataset": "EMBER2024",
+    "seed": 43,
+    "label": "vmc_aware",
+    "fingerprint": "e88bcabf5cf464c9a72cdc01714fba0a4d75ed0311190ab1a4b5f6e6459d1552",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_43",
+    "dataset": "EMBER2024",
+    "seed": 43,
+    "label": "reduced_oracle",
+    "fingerprint": "9945b7ef2b29a7c62051a7f74eb5a41edbaf660b5865d8918add3ad3d357b69a",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_59",
+    "dataset": "EMBER2024",
+    "seed": 59,
+    "label": "static",
+    "fingerprint": "08af682ff067998d13a7ef2127b6c481a50802807afe76e6f2bdec377a454b71",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_59",
+    "dataset": "EMBER2024",
+    "seed": 59,
+    "label": "asr_only",
+    "fingerprint": "1003a17d66b54a026d345152f3eb72cc7b0e3f98455362d4b6fd1e2f8e2a5f06",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_59",
+    "dataset": "EMBER2024",
+    "seed": 59,
+    "label": "vmc_aware",
+    "fingerprint": "57deee72ef55f785753171da641f76fbe6533dd6233acad77389b893eeae178a",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_59",
+    "dataset": "EMBER2024",
+    "seed": 59,
+    "label": "reduced_oracle",
+    "fingerprint": "1003a17d66b54a026d345152f3eb72cc7b0e3f98455362d4b6fd1e2f8e2a5f06",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_71",
+    "dataset": "EMBER2024",
+    "seed": 71,
+    "label": "static",
+    "fingerprint": "2d915d4d2faca5227fd66f76ede5713f20b183fdd6285154e3e33e2f7e900d1d",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_71",
+    "dataset": "EMBER2024",
+    "seed": 71,
+    "label": "asr_only",
+    "fingerprint": "d9fc24bb7e3e8285e6a39aaca82e37fbe19c48f958328bf8d213f3068d26ac22",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_71",
+    "dataset": "EMBER2024",
+    "seed": 71,
+    "label": "vmc_aware",
+    "fingerprint": "b42dab9d9c6979d8095594fd7a0273ff571aefd2499217bdef8705f8f9d4ec56",
+    "status": "SELECTED"
+  },
+  {
+    "cell": "EMBER2024/seed_71",
+    "dataset": "EMBER2024",
+    "seed": 71,
+    "label": "reduced_oracle",
+    "fingerprint": "9e9d1633e1ee2d3ba241601a1cc7ff4fdf98c59ce68712dd0e78390d1831cd57",
+    "status": "SELECTED"
+  }
+]

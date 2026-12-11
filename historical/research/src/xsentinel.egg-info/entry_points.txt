@@ -1,0 +1,2 @@
+[console_scripts]
+xsentinel = xsentinel.cli:main

@@ -1,0 +1,7 @@
+{
+  "status": "DATASET_EVALUATED_ALL_ATTEMPTS_RETAINED",
+  "rows": 120,
+  "no_valid_arms": 0,
+  "global_lock_sha256": "6ae8001447525b886352614ebf5134106c817588e0acd53ea71d90b5d3560d74",
+  "code_sha256": "64f371d31bc704648dedc24bf9a740760969856a5868f21a6976f28f3853ff20"
+}

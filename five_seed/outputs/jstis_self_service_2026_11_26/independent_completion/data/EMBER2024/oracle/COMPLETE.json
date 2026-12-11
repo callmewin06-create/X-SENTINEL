@@ -1,0 +1,19 @@
+{
+  "status": "MATERIALIZED",
+  "roles": [
+    "reference",
+    "calibration"
+  ],
+  "schema": "ember-v3-2568-views-v1",
+  "allocation_sha256": "2debe33281117a96557e08ccd10c3b97eb82628cbd8b4a157af58465495abe46",
+  "files": {
+    "calibration.ids.npy": "97e393de2a8ef3f88a3ab55063841313098dbd376b9623977862f966b1cc1e4b",
+    "calibration.X.npy": "b0cf76cb056d60b9a80d59823a27d776aedea9d478c4dba19446ff3b0205d9f6",
+    "calibration.y.npy": "0c0208150680699e459d52350464828a2d476c9d8fb54311cd36c51dca4fcf78",
+    "reference.ids.npy": "26ed4dd60f61ebdfd7df19ee2a5c4bc87a0db50cb976479af53fd7ea609856d9",
+    "reference.X.npy": "bc15a765965dc7aa2a3163ffaff31783f5943d6dc56e1f92d51d1dfd597f28c8",
+    "reference.y.npy": "bb7add35b635b78488194b7e93ec3d1fe6b89e8d418b7781c35b0f0fe35ee820"
+  },
+  "code_sha256": "82ac4e88d9710de6f36d50285adc65c504b24870bdbecee9b53028671d754d38",
+  "source_snapshot_sha256": "82ac4e88d9710de6f36d50285adc65c504b24870bdbecee9b53028671d754d38"
+}

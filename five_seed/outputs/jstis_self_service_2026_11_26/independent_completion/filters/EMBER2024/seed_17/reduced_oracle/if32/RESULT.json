@@ -1,0 +1,36 @@
+{
+  "endpoint": {
+    "cell": "EMBER2024/seed_17",
+    "dataset": "EMBER2024",
+    "seed": 17,
+    "label": "reduced_oracle",
+    "fingerprint": "0b26127726d2c0aa3132adfed38403a05d662e0f47aef55c10dcb9359fa33739",
+    "status": "SELECTED"
+  },
+  "method": "if32",
+  "status": "RETRAINED",
+  "removed_count": 5000,
+  "poison_total": 4000,
+  "poison_removed": 1357,
+  "unpoisoned_removed": 3643,
+  "retrain_and_persist_seconds": 129.3538617000013,
+  "files": {
+    "keep.npy": "115fd41c41e48afd6ed8052405257907660c2a9190d47424e55c80593fa50724",
+    "mask.lock.json": "cab6a065ab5a205b5bf5f538548b8ade4a07bfe47c419bcd63cde9d52e0d032a",
+    "model.training.json": "93a28530ae73d0e65f20bb85c1d86cf2fff5b9f7a0ad70e03eb3612b235aedd3",
+    "model.txt": "12829d42acb8a6c3de3742cea2d708e83fdec5416cc569b84876694ae27f1a74",
+    "removed_ids.npy": "b2dd4369116335c0ed3c3fb1b64be1961f2356bc0aa1af10c80161b82d4c83cf",
+    "selection.npz": "c031f7ca64c073cfe0eab67858324fcd6bd762bf16edfbf2a09bd72129d45ab3",
+    "training_data.lock.json": "1713927b9a8ec5fa11b8cad97e51bd83c57b45c4289f812f76a49701a067a991"
+  },
+  "model_sha256": "12829d42acb8a6c3de3742cea2d708e83fdec5416cc569b84876694ae27f1a74",
+  "process_memory": {
+    "worker_pid": 2784,
+    "peak_working_set_bytes": 8620707840,
+    "peak_commit_bytes": 3679092736
+  },
+  "system_memory": {
+    "total": 16438382592,
+    "available": 5005471744
+  }
+}

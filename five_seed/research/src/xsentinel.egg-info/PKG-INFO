@@ -1,0 +1,15 @@
+Metadata-Version: 2.2
+Name: xsentinel
+Version: 0.1.0
+Summary: Reproducible per-input cross-view backdoor detection on EMBER2018
+Requires-Python: <3.13,>=3.11
+Requires-Dist: numpy==1.26.4
+Requires-Dist: lightgbm==4.6.0
+Requires-Dist: scikit-learn==1.6.1
+Requires-Dist: scipy==1.17.1
+Requires-Dist: pandas==2.3.3
+Requires-Dist: streamlit==1.45.1
+Requires-Dist: lief==0.16.6
+Provides-Extra: plots
+Requires-Dist: matplotlib==3.10.1; extra == "plots"
+Requires-Dist: contourpy==1.3.2; extra == "plots"

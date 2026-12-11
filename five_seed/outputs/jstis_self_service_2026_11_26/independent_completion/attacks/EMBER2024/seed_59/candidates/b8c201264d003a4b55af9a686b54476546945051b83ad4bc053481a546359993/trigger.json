@@ -1,0 +1,30 @@
+{
+  "family": "supplementary_noquota",
+  "profile": "vector_stress",
+  "schema_version": "ember-v3-2568-views-v1",
+  "schema_sha256": "5332d4b429eb10e2ba736324f38f17f29211c68226f6e98e6deada29c0686ccc",
+  "indices": [
+    702,
+    773,
+    1236,
+    2285,
+    2405,
+    2413,
+    2417,
+    2477,
+    2478,
+    2547
+  ],
+  "values": [
+    0.0,
+    13.0,
+    1.0,
+    -24.0,
+    75.0,
+    7544.0,
+    1.0,
+    5.0,
+    1646294528.0,
+    0.0
+  ]
+}

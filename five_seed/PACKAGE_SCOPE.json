@@ -1,0 +1,16 @@
+{
+  "status": "FINAL_SAVED_EVIDENCE",
+  "full_training_data_bundled": false,
+  "model_weights_bundled": false,
+  "full_scientific_reproduction_validated": false,
+  "software_smoke_test": "Run on extracted copy; see external QA receipt",
+  "exclusions": [
+    "Raw corpus",
+    "PE executables",
+    "credentials",
+    "database dumps",
+    "scratch arrays",
+    "Git history",
+    "Operator-identifying VM reports"
+  ]
+}

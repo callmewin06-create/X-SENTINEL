@@ -1,0 +1,18 @@
+{
+  "status": "MATERIALIZED",
+  "roles": [
+    "reference",
+    "calibration"
+  ],
+  "schema": "ember-v2-2381-views-v2",
+  "allocation_sha256": "2debe33281117a96557e08ccd10c3b97eb82628cbd8b4a157af58465495abe46",
+  "files": {
+    "calibration.ids.npy": "f7e75d1933052c7deb02a4ce92d222f248ad3b8275208efb12df8bf2c0a5a01e",
+    "calibration.X.npy": "1d6e53e1f736bb18e01c400fab13d7867c8f8967be17e09de8bf39468f29071d",
+    "calibration.y.npy": "0c0208150680699e459d52350464828a2d476c9d8fb54311cd36c51dca4fcf78",
+    "reference.ids.npy": "c66f752aeaaa882ce387ac94c927f5e17beaeca62532ed342e2a5f7b016d55a3",
+    "reference.X.npy": "c0fd6b2fdf05bab4ccee36090544ccc2b74e433ae3aac6118c8c8cc6cd279d7d",
+    "reference.y.npy": "bb7add35b635b78488194b7e93ec3d1fe6b89e8d418b7781c35b0f0fe35ee820"
+  },
+  "code_sha256": "83407e06f95c742bd5001a528fec3d2f3536f17d45f92b264fd0ceda798c6433"
+}

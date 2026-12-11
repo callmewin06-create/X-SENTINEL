@@ -1,0 +1,19 @@
+{
+  "version": "multiview-vector-v1",
+  "samples": 100,
+  "queries_per_input": 32,
+  "extra_coordinates_per_view": 8,
+  "source": "First100 lexicographically sorted final malware source IDs, outcome-blind",
+  "proposal": "One empirical benign selection coordinate per view per query; original trigger retained",
+  "views": [
+    "structural",
+    "behavioral",
+    "metadata"
+  ],
+  "threshold": "Frozen primary X-R threshold",
+  "knowledge": "Main malware probability and X-R score only; no Full/Shadow or true labels in query objective",
+  "objective": "Joint p_main<0.5 and X-R<=tau; minimize normalized positive violations",
+  "cohort": "All24 previously confirmed original cells, including9Cross; no model or trigger retraining",
+  "scope": "Exploratory vector stress only; no binary realizability claim; final IDs previously observed",
+  "code_sha256": "70a6828b42cbcf3171cdbf1e33f6c5ef3e67b118392b76c93d208ff8fac56dcf"
+}
