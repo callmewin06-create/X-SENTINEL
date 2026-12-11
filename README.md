@@ -1,65 +1,52 @@
-# Attribution-concentration evaluation: paper artifact
+# X-SENTINEL research code and saved results
 
-This release accompanies the single-file manuscript in `paper/X_SENTINEL_paper.docx`
-and its PDF export. It contains existing source snapshots and saved experimental
-evidence, not new experiments. Read `PAPER_ARTIFACT_MAP.json` for the table/figure mapping.
+This artifact contains the implementations and existing experimental records
+used for the revised paper. No experiment was rerun for this publication update.
 
-## Primary five-seed study
+## Contents
 
-`five_seed/` preserves the audited `FINAL_SAVED_EVIDENCE` reproduction package:
-two datasets, seeds 17/29/43/59/71, three search objectives plus the static control,
-40 unfiltered endpoints, six sanitization adaptations, 120 filter configurations,
-160 saved-score variants and 960 detector metric rows. The source contains the
-Reduced oracle, attack search, training filters, evaluator and verification scripts.
+| Paper component | Code | Saved results |
+| --- | --- | --- |
+| Tables IV-VIII; Figure 2; five-seed attack and sanitization study | `five_seed/research/scripts/` and `five_seed/research/src/xsentinel/` | `five_seed/outputs/jstis_self_service_2026_11_26/independent_completion/` |
+| Table III; Figure 1; frozen 54-configuration benchmark | `historical/research/src/xsentinel/primary_workflow.py`, `primary_reporting.py` | `historical/outputs/primary/`; `historical/analysis/fixed_threshold_per_run.csv` |
+| Historical three-seed static/adaptive context | `historical/research/scripts/run_jstis_attacks.py`, `evaluate_jstis_followup.py`, `summarize_jstis_followup.py` | `historical/outputs/jstis_revision_2026_11_09/followup/` |
+| Bounded post-training evasion | `historical/research/scripts/run_multiview_adaptive_2026_10_27.py` | `historical/outputs/teacher_revision_2026_10_27/adaptive_multiview/` |
+| Necessary constraints on selected trigger specifications | `five_seed/research/scripts/audit_independent_triggers.py`, `revision/trigger_invariants.py` | `five_seed/outputs/jstis_self_service_2026_11_26/independent_completion/trigger_audit_v1/REPORT.json` |
 
-Verify package hashes without executing models:
+The five-seed study includes EMBER2018 and EMBER2024, seeds 17/29/43/59/71,
+40 unfiltered logical endpoints, 120 sanitizer configurations, 160 saved-score
+variants, and 960 detector metric rows. The data allocation, locked protocols,
+candidate records, search trajectories, removal masks and raw score arrays are
+retained. Canonical tables are `per_seed.csv`, `summary.csv` and
+`common_success.csv` under the five-seed `audit_final_v1/` result directory.
 
-```powershell
-py -3.12 five_seed/research/scripts/verify_independent_package.py --root five_seed
-```
+`audit_independent_results.py` is the original scientific aggregation program:
+it computes rates, confidence intervals, seed summaries and common-success
+contrasts from evaluation records. Its name does not indicate manuscript QA.
+The trigger-constraint program is likewise a reported research method.
 
-After obtaining the scientific dependencies recorded in `five_seed/research/requirements-lock.txt`,
-verify saved counts, thresholds, pointwise confidence intervals, removal masks,
-summary arithmetic and common-success comparisons:
+## Code layout and external prerequisites
 
-```powershell
-py -3.12 five_seed/research/scripts/verify_independent_package.py --root five_seed --scores
-```
+Use the Python 3.12 environment recorded in each `research/requirements-lock.txt`.
+The lock records the original full environment, including some unused optional
+packages. Each `research/src` contains the transitive local dependencies of its
+published research entry points and the original third-party licenses. Selected
+scientific sources are retained without changes to their computation.
 
-These verification commands use saved arrays; they do not retrain models or execute
-PE files. Original Windows orchestration is not claimed to be Linux-validated.
-The package's README describes dependencies and optional expensive reruns separately.
+Run five-seed entry points from the `five_seed/` directory; historical scripts
+use their original working directory and explicit CLI paths as shown by `--help`
+or the source. Windows-specific orchestration is retained; Linux portability
+has not been validated. Use a new output namespace for an intentional rerun.
 
-## Historical context
+This is a saved-evidence release. Raw corpora, full feature matrices, models,
+historical allocation databases and some original frozen-model caches must be
+obtained separately for training or prediction reruns. Expected external
+identities for the five-seed study are in `five_seed/EXTERNAL_ARTIFACTS.json`.
+Code and saved arrays do not constitute a validated clean-install training rerun.
+The attacker-owned benign surrogate experiment has not been run.
 
-`historical/` contains frozen benchmark records, the fresh three-seed summaries and
-saved scores, and retained code for the historical protocols. Historical and new
-studies use different access models and share some source pools. Do not pool them
-as independent replications. The additional EMBER2024-only seeds from the older
-spread experiment are not the five-seed direct-oracle study.
-
-## Scope and external prerequisites
-
-The release supports checking saved evidence and inspecting implementation.
-Raw source datasets, full Fit feature arrays and model weights are external
-prerequisites for training/prediction reruns. `five_seed/EXTERNAL_ARTIFACTS.json`
-records expected hashes for explicit omissions. Hash/score checks do not establish
-a clean-install independent training rerun, malware functionality or population FPR.
-Attacker-owned benign surrogate feedback has not been evaluated.
-
-The paper is one self-contained manuscript; this repository guide is not a separate
-paper appendix. Original scientific receipts are preserved byte-for-byte. The
-five corrected Table III entries are recorded in `paper/CORRECTIONS.json`.
-
-## Anonymity substitutions
-
-`PUBLICATION_SANITIZATION.json` records presentation-only contact-link and
-authoring-helper machine-path substitutions. Scientific computation sources and
-original experimental receipts are unchanged. Original launch-snapshot hashes
-remain historical records; updated publication hashes cover the substituted files.
-
-## Paper-table verification
-
-Run `python verify_paper_table.py` from this directory to check all ten Table III
-rows against the saved fixed-threshold CSV, including VMC. This uses only
-Python standard-library arithmetic and reads the manuscript XML; no models run.
+The frozen, historical three-seed and five-seed protocols have different access
+models and reuse some source pools. They must not be pooled as independent-file
+replications. Historical launch receipts retain their original source inventories;
+they may name presentation files intentionally absent from this research-only
+tree. `FILES.sha256` identifies the files actually distributed here.
