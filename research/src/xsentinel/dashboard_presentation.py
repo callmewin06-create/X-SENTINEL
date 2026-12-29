@@ -64,8 +64,15 @@ def explain_result(result):
     signal_lines = []
     contributions = result.get('view_contributions') or {}
     if result['method'].startswith('X_primary') and contributions:
-        view = max(contributions, key=contributions.get)
-        signal_lines.append(f"VMC: nhóm ảnh hưởng nhiều nhất là {VIEW_NAMES.get(view, view)}, chiếm {100*contributions[view]:.2f}% SHAP tuyệt đối.")
+        peak = max(contributions.values())
+        leaders = [k for k, value in contributions.items() if value == peak]
+        if peak == 0:
+            signal_lines.append("Không có khối lượng SHAP để xác định nhóm trội.")
+        elif len(leaders) > 1:
+            signal_lines.append(f"Có {len(leaders)} nhóm cùng đạt tỷ trọng cao nhất ({peak:.2%}).")
+        else:
+            view = leaders[0]
+            signal_lines.append(f"VMC: nhóm ảnh hưởng nhiều nhất là {VIEW_NAMES.get(view, view)}, chiếm {100*peak:.2f}% SHAP tuyệt đối.")
         component = 'M4_prob_gap' if result['method'] == 'X_primary_full' else 'M4_shap_behavioral_conflict'
         row = next((r for r in result['scores'] if r['Method'] == component), None)
         if row is not None:

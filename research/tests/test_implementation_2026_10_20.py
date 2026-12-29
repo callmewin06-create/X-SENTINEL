@@ -25,6 +25,8 @@ def test_exact_selected_methods_match_frozen_suite(dataset,variant):
         np.testing.assert_array_equal(actual_details['malware_probability'],details['malware_probability'])
         np.testing.assert_array_equal(actual_details['phi'],details['phi'])
     result=score_input(detector,x[:1],'X_primary_'+variant,scope='selected')
+    assert sum(result['view_dimensions'].values()) == detector.schema.dim
+    assert result['dominant_view'] == max(result['view_contributions'], key=result['view_contributions'].get)
     assert result['computation_scope']=='selected'
     assert 'STRIP' in result['not_computed_methods']
     assert 'STRIP' not in result['computed_methods']
@@ -89,8 +91,11 @@ def test_history_exports_follow_snapshot_and_never_rescore(monkeypatch):
     monkeypatch.setattr(client,'api_request',api)
     monkeypatch.setattr(Detector,'predict_selected',forbidden)
     monkeypatch.setenv('XS_API_BASE_URL','http://history-test.invalid')
-    app=AppTest.from_file('dashboard/app.py').run(timeout=60)
-    app.radio(key='page').set_value('Lịch sử').run(timeout=60)
+    # Start on history itself. The default analysis page queries /v1/bundles
+    # before navigation, outside the scope of this read-only export test.
+    app=AppTest.from_file('dashboard/app.py')
+    app.session_state['page']='Lịch sử'
+    app.run(timeout=60)
     assert not app.exception
     assert any(code.value=='f'*64 for code in app.code)
     app.button(key='export_history_list').click().run(timeout=60)

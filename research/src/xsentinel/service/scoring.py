@@ -1,6 +1,7 @@
 """Serialize real Detector.predict output without changing any component or threshold."""
 import hashlib
 import numpy as np
+from xsentinel.detection.coordinate_tail import dominant_view
 
 
 def input_digest(x):
@@ -33,6 +34,8 @@ def score_input(detector, x, method, scope='suite'):
         'scores':[{'Method':k,'Score':float(v[0]),'Threshold':float(detector.thresholds[k]),
                    'Flagged':bool(flags[k][0])} for k,v in scores.items()],
         'view_contributions':{k:float(v[0]) for k,v in details['view_contributions'].items()},
+        'dominant_view':dominant_view(details['view_contributions'])[0],
+        'view_dimensions':{k:len(cols) for k,cols in detector.schema.views.items()},
         'view_signed_shap':{k:float(v[0]) for k,v in details['view_signed_shap'].items()},
         'view_predictions':{k:float(v[0]) for k,v in details['view_predictions'].items()},
         'top_features':[{'Feature index':int(j),'Feature name':detector.schema.names[j],

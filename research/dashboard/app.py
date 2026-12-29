@@ -199,6 +199,16 @@ def render_result(result, timings=None, key_prefix='result'):
     if st.toggle('Xem đặc trưng ảnh hưởng đến kết quả', key=key_prefix + '_features'):
         contributions = result['view_contributions']
         contribution_chart(contributions, VIEW_NAMES)
+        dimensions = result.get('view_dimensions') or {}
+        if set(dimensions) == set(contributions) and sum(dimensions.values()) > 0:
+            total = sum(dimensions.values())
+            themed_table(pd.DataFrame([
+                {'Nhóm': VIEW_NAMES.get(k, k), 'Số chiều': dimensions[k],
+                 'Tỷ lệ số chiều': f'{dimensions[k]/total:.2%}',
+                 'Tỷ trọng SHAP': f'{mass:.2%}'}
+                for k, mass in contributions.items()
+            ]))
+            st.caption('VMC không chuẩn hóa theo số chiều. Nhóm có nhiều đặc trưng nhất có thể đóng góp ít vào dự đoán.')
         st.caption('Tỷ trọng SHAP tuyệt đối của mô hình chính. Cột cao nghĩa là nhóm ảnh hưởng nhiều hơn, chưa chứng minh nhóm đó gây ra backdoor.')
         for view, description in VIEW_HELP.items():
             st.write('**' + VIEW_NAMES[view] + ':** ' + description)

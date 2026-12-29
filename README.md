@@ -1,5 +1,14 @@
 # X-SENTINEL V3 — Detection Core + Jev AI Collaborative Analysis
 
+## Branch Structure (Clean Release)
+
+| Branch | Purpose | Contents |
+| :--- | :--- | :--- |
+| `main` | Full system & research codebase | `backend/`, `frontend/`, `database/`, `infrastructure/`, `configs/`, `research/src/xsentinel/`, `research/eval_v2/`, `research/scripts/`, `tests/`, technical `.md` docs (zero run outputs or archive dumps) |
+| `aiti-review` | Double-blind anonymous research artifact (orphan single commit) | Pure source code for the three-dataset (`BODMAS`, `EMBER2018`, `EMBER2024`) evaluation (`src/xsentinel/`, `eval_v2/`, `scripts/audit_*.py`, `tests/`, `REPRODUCTION_GUIDE.md`) |
+| `jstis-anonymous-artifact` | Frozen companion JSTIS artifact | Unmodified to preserve published `FILES.sha256` checksums |
+
+
 ## Integrated local system — 22 November 2026
 
 The current `main` working tree combines V3 with the verified M3 research runtime.
