@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pe-backdoor-eval"
+version = "0.1.0"
+description = "Anonymous source artifact for decomposing two-stage PE backdoor defenses across BODMAS, EMBER2018, and EMBER2024."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "lightgbm",
+    "shap",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+figures = ["matplotlib", "python-docx", "pypdf"]
+pe = ["lief", "pefile"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "eval_v2", "scripts"]
+testpaths = ["tests"]

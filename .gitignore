@@ -1,0 +1,54 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Experiment outputs, bundles, figures, papers, logs
+work/
+outputs/
+output/
+evidence/
+artifacts/
+export_bundle/
+paper_build/
+archive/
+*.csv
+*.log
+*.zip
+*.tar.gz
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.docx
+*.ttf
+
+# Datasets, models, binaries (strictly excluded)
+data/
+datasets/
+models/
+*.npy
+*.npz
+*.pkl
+*.joblib
+*.model
+*.bin
+*.exe
+*.dll
+*.so
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+.git-credentials
+.DS_Store
+Thumbs.db
